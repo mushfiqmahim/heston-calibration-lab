@@ -14,11 +14,11 @@ def encode(p):
     return (np.asarray(p)-LOW)/SPAN
 
 
-def fit(market, k, t, prices, noise, starts, indices=None):
+def fit(market, k, t, prices, noise, starts, indices=None, nodes=160, cutoff=180.):
     indices = np.arange(len(k)) if indices is None else np.asarray(indices)
     k, t, prices, noise = [np.asarray(a)[indices] for a in (k,t,prices,noise)]
     def residual(x):
-        return (heston_calls(market,k,t,decode(x))-prices)/noise
+        return (heston_calls(market,k,t,decode(x),nodes,cutoff)-prices)/noise
     solutions = [least_squares(residual, np.clip(x, 1e-6, 1-1e-6),
                                bounds=(0.,1.), max_nfev=180,
                                ftol=1e-9, xtol=1e-9, gtol=1e-9)

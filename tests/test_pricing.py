@@ -2,6 +2,7 @@ import unittest
 import numpy as np
 from hestonlab.pricing import Market, bs_call, heston_calls, asian_payoffs, barrier_payoffs, variance_swap
 from hestonlab.calibration import fit, encode, decode, jacobian, select, information, ensemble_select
+from hestonlab.reference import lewis_calls
 
 
 class Tests(unittest.TestCase):
@@ -18,6 +19,13 @@ class Tests(unittest.TestCase):
         k,t=np.meshgrid([75,100,125],[.25,.5,1.,2.])
         np.testing.assert_allclose(heston_calls(self.m,k,t,self.p),
                                    heston_calls(self.m,k,t,self.p,320,360.),atol=2e-4)
+
+    def test_independent_ode_fourier_reference(self):
+        m=Market(dividend=.012)
+        k=np.array([75.,100.,125.])
+        for p in (self.p,[.06,.4,.025,.6,-.8]):
+            np.testing.assert_allclose(heston_calls(m,k,.25,p),
+                                       lewis_calls(m,k,.25,p),atol=4e-6)
 
     def test_calibration(self):
         k,t=np.meshgrid([80.,90.,100.,110.,120.],[.25,.5,1.,2.])

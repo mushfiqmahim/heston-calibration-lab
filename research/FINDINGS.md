@@ -34,7 +34,40 @@ mean-reversion estimates and larger observed barrier price ranges.
 * Evidence that the model outperforms alternative market models.
 * An inference about realized profits or deployable hedging performance.
 
-## Proposed confirmatory experiment
+## Frozen-policy replication
+
+The ensemble mechanism was kept fixed and evaluated with seed 720461.
+Three generating regimes, two Gaussian noise levels and five repetitions
+give 30 paired panels; nested budgets of 12 and 18 give 360 final fits.
+An independent common vanilla test grid is disjoint from the 44 candidate
+quotes, so vanilla RMSE is directly comparable. The original pilot and
+follow-up are not pooled into this replication.
+
+The strongest Asian RMSE at 12 quotes was random ($0.02762), and at 18
+quotes was uniform ($0.02442). Ensemble Asian RMSE was $0.03749 and $0.03169
+respectively. The earlier exploratory improvement over the single-pilot
+design did not establish reliable superiority. The ensemble's 18-quote
+barrier RMSE ($0.01535) was lower than the single-pilot design ($0.05132),
+but barrier was a secondary transfer target and absolute differences can
+contain Monte Carlo discretization and sampling effects. Bootstrap intervals
+are conditional on the fixed simulation draws and regimes.
+
+## Nonlinear uncertainty search
+
+The five-dimensional Asian extrema attempt used a fixed optimization
+simulation and a separate 48,000-path evaluation stream. The candidates
+selected as minimum and maximum reversed order on evaluation; several
+optimizations also failed to reach feasibility. We retain the diagnostics
+rather than treating these results as bounds. This shows the importance
+of objective noise and solver stability in exotic uncertainty searches.
+
+A deterministic follow-up uses the risk-neutral fair variance-swap strike,
+E[integral(v_t dt)]/T, which has an exact formula in Heston. Multistart
+constrained optimization searches the same near-calibration set without
+Monte Carlo noise. These are feasible witness intervals after refined
+quadrature, not globally certified extrema or formal confidence sets.
+
+## Proposed next experiment
 
 Freeze the ensemble strategy before running new seeds. Allocate a common
 holdout grid disjoint from every eligible calibration panel. Vary quote

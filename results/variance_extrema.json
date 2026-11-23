@@ -1,0 +1,150 @@
+{
+  "sparse": {
+    "threshold": 4.446036721077272,
+    "working_threshold": 4.445036721077272,
+    "minimum": {
+      "variance": 0.03956932481689768,
+      "params": [
+        0.042755929992644215,
+        0.17902166975676567,
+        0.005000000000000091,
+        0.2057555673168503,
+        -0.9499999999999997
+      ],
+      "loss": 4.445036721208953,
+      "refined_loss": 4.445095547450815,
+      "diagnostics": [
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 30,
+          "message": "Optimization terminated successfully"
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 45,
+          "message": "Optimization terminated successfully"
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 32,
+          "message": "Optimization terminated successfully"
+        }
+      ]
+    },
+    "maximum": {
+      "variance": 0.08134759982645216,
+      "params": [
+        0.041648572873950865,
+        0.607942328873079,
+        0.2,
+        1.2,
+        -0.2930001412656874
+      ],
+      "loss": 4.445036721088964,
+      "refined_loss": 4.445095950786927,
+      "diagnostics": [
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 31,
+          "message": "Optimization terminated successfully"
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 34,
+          "message": "Optimization terminated successfully"
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 26,
+          "message": "Optimization terminated successfully"
+        }
+      ]
+    },
+    "refined_feasible": true,
+    "observed_width": 0.041778275009554486,
+    "volatility_equivalent_range": [
+      0.19892039819208507,
+      0.28521500631357416
+    ]
+  },
+  "full": {
+    "threshold": 45.63476883009598,
+    "working_threshold": 45.63376883009598,
+    "minimum": {
+      "variance": 0.043846499503438864,
+      "params": [
+        0.038625207593973664,
+        1.2718699646142178,
+        0.05065179540047107,
+        0.27829648975313404,
+        -0.78231379829404
+      ],
+      "loss": 45.63376883636841,
+      "refined_loss": 45.633768842102434,
+      "diagnostics": [
+        {
+          "success": false,
+          "feasible": true,
+          "iterations": 36,
+          "message": "Positive directional derivative for linesearch"
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 38,
+          "message": "Optimization terminated successfully"
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 41,
+          "message": "Optimization terminated successfully"
+        }
+      ]
+    },
+    "maximum": {
+      "variance": 0.046026653363211364,
+      "params": [
+        0.04074283471066078,
+        1.6755067817654252,
+        0.051004650086161,
+        0.44365643287353185,
+        -0.6168612124045435
+      ],
+      "loss": 45.63376883013289,
+      "refined_loss": 45.633768824632874,
+      "diagnostics": [
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 21,
+          "message": "Optimization terminated successfully"
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 55,
+          "message": "Optimization terminated successfully"
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 50,
+          "message": "Optimization terminated successfully"
+        }
+      ]
+    },
+    "refined_feasible": true,
+    "observed_width": 0.0021801538597725004,
+    "volatility_equivalent_range": [
+      0.20939555750645442,
+      0.21453823287053375
+    ]
+  }
+}

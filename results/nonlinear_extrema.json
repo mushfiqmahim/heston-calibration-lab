@@ -1,0 +1,114 @@
+{
+  "sparse": {
+    "threshold": 4.446036721077272,
+    "loss_min": 0.606036721077272,
+    "min_params": [
+      0.039720237087596005,
+      0.33235294117647063,
+      0.16780626572057503,
+      0.5882165958208637,
+      -0.4012007681123133
+    ],
+    "max_params": [
+      0.04272512611580909,
+      0.12151178274944012,
+      0.052892328752362355,
+      0.26301772029868314,
+      -0.9474650074671631
+    ],
+    "min_loss": 0.7642609973150545,
+    "max_loss": 4.446037011868984,
+    "evaluation_prices": [
+      5.492020045430773,
+      5.441143306570979
+    ],
+    "observed_difference": -0.05087673885979392,
+    "paired_mc_se": 0.019363531532799825,
+    "solver_diagnostics": [
+      [
+        {
+          "success": true,
+          "feasible": true,
+          "iterations": 35,
+          "message": "Optimization terminated successfully"
+        },
+        {
+          "success": false,
+          "feasible": false,
+          "iterations": 80,
+          "message": "Iteration limit reached"
+        }
+      ],
+      [
+        {
+          "success": false,
+          "feasible": true,
+          "iterations": 80,
+          "message": "Iteration limit reached"
+        },
+        {
+          "success": false,
+          "feasible": false,
+          "iterations": 80,
+          "message": "Iteration limit reached"
+        }
+      ]
+    ]
+  },
+  "full": {
+    "threshold": 45.63476883009598,
+    "loss_min": 41.794768830095975,
+    "min_params": [
+      0.040272504930375874,
+      2.1911764705882355,
+      0.04863156988378084,
+      0.4419586567918111,
+      -0.6817207159296212
+    ],
+    "max_params": [
+      0.03984476322105369,
+      1.7264705882352942,
+      0.04977225284223249,
+      0.3859953505139029,
+      -0.6845101082198866
+    ],
+    "min_loss": 45.38127485929622,
+    "max_loss": 42.32324735774973,
+    "evaluation_prices": [
+      5.390075356378156,
+      5.3869373885958165
+    ],
+    "observed_difference": -0.0031379677823391147,
+    "paired_mc_se": 0.0018543534172070697,
+    "solver_diagnostics": [
+      [
+        {
+          "success": false,
+          "feasible": false,
+          "iterations": 80,
+          "message": "Iteration limit reached"
+        },
+        {
+          "success": false,
+          "feasible": false,
+          "iterations": 80,
+          "message": "Iteration limit reached"
+        }
+      ],
+      [
+        {
+          "success": false,
+          "feasible": false,
+          "iterations": 80,
+          "message": "Iteration limit reached"
+        },
+        {
+          "success": false,
+          "feasible": false,
+          "iterations": 80,
+          "message": "Iteration limit reached"
+        }
+      ]
+    ]
+  }
+}

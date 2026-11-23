@@ -29,6 +29,58 @@ calibrations rather than assuming target-specific selection always wins.
 
 ![Quote selection benchmark](results/quote_selection.png)
 
+## Fresh fixed-protocol replication
+
+The follow-up uses 30 independent quote-noise panels per budget, three
+generating regimes, two noise levels and six selection policies. All 360
+final fits reported convergence. A disjoint vanilla grid is now shared
+by every policy.
+
+| Policy | Asian RMSE, 12 quotes | Asian RMSE, 18 quotes | Barrier RMSE, 18 quotes |
+|---|---:|---:|---:|
+| Random | 0.02762 | 0.02616 | 0.02371 |
+| Near-ATM | 0.04454 | 0.02656 | 0.02697 |
+| Uniform | 0.03374 | 0.02442 | 0.01820 |
+| D-optimal | 0.03210 | 0.02922 | 0.01805 |
+| c-optimal | 0.03812 | 0.03594 | 0.05132 |
+| Ensemble | 0.03749 | 0.03169 | 0.01535 |
+
+An ensemble did not outperform random or uniform selection consistently
+for its intended Asian target. It showed the lowest sampled barrier RMSE
+at 18 quotes, but that is a secondary, exploratory outcome—not a claim of
+statistically established barrier superiority. At the 18-quote budget,
+uniform outperformed the ensemble on Asian valuation, with a descriptive
+paired bootstrap interval for the ensemble-minus-uniform RMSE difference
+of [$0.00141, $0.01245].
+
+![Fresh replication](results/confirmatory/benchmark.png)
+
+### Independent pricing verification
+
+The original analytic transform/two-probability inversion was compared
+with a numerical Riccati ODE solver and Lewis half-shift inversion on 176
+contracts (four regimes, four maturities, eleven strikes, nonzero dividends).
+The maximum absolute disagreement was $0.00000262. This is a separate
+implementation check, not a QuantLib check or a global error bound.
+
+A separate 60-parameter stress scan found default-versus-refined
+quadrature discrepancies up to $0.0090 at three months and $0.0144 at
+0.05 years. The market-data fitter therefore uses refined quadrature and
+reports an additional refinement check; the original experiments retain
+their original settings for reproducibility.
+
+### Calibration risk beyond a one-dimensional profile
+
+For the one synthetic snapshot in the profile study, deterministic
+constrained optimization found two parameter sets consistent with the
+sparse-panel loss threshold that imply one-year variance-swap strikes
+of 0.039569 and 0.081348 (volatility equivalents 19.89% and 28.52%).
+With all 44 quotes, corresponding feasible witnesses were 0.043846 and
+0.046027 (20.94% and 21.45%). The observed variance-strike width narrowed
+by about 94.8%. Refined quadrature verified feasibility of all four
+witnesses. These are numerical feasible witnesses for one snapshot,
+not certified global ranges or formal confidence intervals.
+
 ### Exploratory follow-up
 
 A four-scenario ensemble method was evaluated on a separate seed (16 trials
@@ -52,6 +104,12 @@ python -m research.analyze
 python -m research.profile_calibration
 python -m research.barrier_profile
 python -m research.convergence
+python -m research.reference_check
+python -m research.quadrature_stress
+python -m research.confirmatory
+python -m research.plot_confirmatory
+python -m research.nonlinear_extrema
+python -m research.variance_extrema
 python -m research.run_experiment --ensemble --seed 83912 --repeats 4 --paths 6000 --output results/ensemble_followup
 ```
 
@@ -95,6 +153,9 @@ pricing bounds or confidence intervals.
 | `research/run_experiment.py` | Reproducible synthetic benchmark |
 | `research/profile_calibration.py` | Profile-loss experiment |
 | `research/barrier_profile.py` | Second path-dependent payoff comparison |
+| `research/confirmatory.py` | Frozen-design fresh replication |
+| `hestonlab/reference.py` | Alternative Riccati ODE/Fourier pricing |
+| `hestonlab/market_data.py` | European quote normalization and holdout fitting |
 | `research/METHODOLOGY.md` | Technical research notes |
 | `tests/` | Numerical correctness checks |
 | `results/` | Generated evidence and plots |
@@ -109,6 +170,12 @@ pricing bounds or confidence intervals.
    appropriately licensed European-style index option quotes.
 
 No empirical market-data result is claimed at this stage.
+
+## Market-data replication
+
+The quote importer is ready for a licensed synchronous European option
+snapshot. See [market-data protocol](research/MARKET_DATA.md) for required
+columns, filtering, train-only put-call parity estimates and data limitations.
 
 The initial coupled refinement experiment is recorded in
 [`results/convergence.csv`](results/convergence.csv). The 64-to-256-step
