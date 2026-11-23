@@ -1,0 +1,44 @@
+{
+  "config": {
+    "repeats": 12,
+    "paths": 12000,
+    "seed": 20261123
+  },
+  "metrics": {
+    "random": {
+      "trials": 48,
+      "asian_rmse": 0.03759415207381411,
+      "median_local_target_se": 0.06120648747417187,
+      "mean_holdout_vanilla_rmse": 0.13683013308683506,
+      "fit_success_fraction": 1.0
+    },
+    "atm": {
+      "trials": 48,
+      "asian_rmse": 0.04734982721191636,
+      "median_local_target_se": 0.08212279394661226,
+      "mean_holdout_vanilla_rmse": 0.15706969057211764,
+      "fit_success_fraction": 1.0
+    },
+    "uniform": {
+      "trials": 48,
+      "asian_rmse": 0.03546979744858603,
+      "median_local_target_se": 0.05676476369166798,
+      "mean_holdout_vanilla_rmse": 0.06674073319281186,
+      "fit_success_fraction": 1.0
+    },
+    "d-optimal": {
+      "trials": 48,
+      "asian_rmse": 0.04506382248078111,
+      "median_local_target_se": 0.06211129080696936,
+      "mean_holdout_vanilla_rmse": 0.06977525895541115,
+      "fit_success_fraction": 1.0
+    },
+    "c-optimal": {
+      "trials": 48,
+      "asian_rmse": 0.04126535434762054,
+      "median_local_target_se": 0.06824999385209161,
+      "mean_holdout_vanilla_rmse": 0.144608281075582,
+      "fit_success_fraction": 1.0
+    }
+  }
+}

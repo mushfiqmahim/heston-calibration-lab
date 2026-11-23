@@ -1,0 +1,30 @@
+{
+  "atm": {
+    "c_optimal_minus_baseline_rmse": -0.006084472864295823,
+    "bootstrap_percentiles_95": [
+      -0.01544859150455163,
+      0.0034225495288957705
+    ]
+  },
+  "d-optimal": {
+    "c_optimal_minus_baseline_rmse": -0.003798468133160579,
+    "bootstrap_percentiles_95": [
+      -0.010794641162345353,
+      0.002825039036690428
+    ]
+  },
+  "random": {
+    "c_optimal_minus_baseline_rmse": 0.0036712022738064273,
+    "bootstrap_percentiles_95": [
+      -0.004296644248003596,
+      0.01159474750322923
+    ]
+  },
+  "uniform": {
+    "c_optimal_minus_baseline_rmse": 0.005795556899034507,
+    "bootstrap_percentiles_95": [
+      -0.005708280553857443,
+      0.017768137730743136
+    ]
+  }
+}

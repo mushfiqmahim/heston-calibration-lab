@@ -1,0 +1,24 @@
+{
+  "sparse": {
+    "accepted_grid_points": 36,
+    "kappa_range": [
+      0.1,
+      8.0
+    ],
+    "asian_price_range": [
+      5.45786693335988,
+      5.535554178699489
+    ]
+  },
+  "full": {
+    "accepted_grid_points": 7,
+    "kappa_range": [
+      1.0294117647058825,
+      2.1911764705882355
+    ],
+    "asian_price_range": [
+      5.411059132853622,
+      5.427359647949291
+    ]
+  }
+}
