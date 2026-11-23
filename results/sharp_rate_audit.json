@@ -1,0 +1,26 @@
+{
+  "correlated": {
+    "0.0002": {
+      "checks": 54,
+      "median_relative_error": 0.013945579781601826,
+      "max_relative_error": 0.12833362814339225
+    },
+    "5e-05": {
+      "checks": 54,
+      "median_relative_error": 0.006972620862458315,
+      "max_relative_error": 0.06416835634445721
+    }
+  },
+  "uncorrelated": {
+    "0.0002": {
+      "checks": 18,
+      "median_relative_error": 0.01428992450261876,
+      "max_relative_error": 0.2090312483654481
+    },
+    "5e-05": {
+      "checks": 18,
+      "median_relative_error": 0.0071448920310773455,
+      "max_relative_error": 0.10452158131812105
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "iid": {
+    "maximin": {
+      "min_pair_information": 143.65992349919787,
+      "max_pair_risk": 4.934455027573607e-12
+    },
+    "uniform": {
+      "min_pair_information": 35.07774967642353,
+      "max_pair_risk": 6.331354964661073e-06
+    },
+    "d-optimal": {
+      "min_pair_information": 84.63425379950719,
+      "max_pair_risk": 1.2445405386200947e-08
+    },
+    "c-optimal": {
+      "min_pair_information": 6.611714930773791,
+      "max_pair_risk": 0.0004104071384165063
+    },
+    "near-atm": {
+      "min_pair_information": 5.478407801345832,
+      "max_pair_risk": 0.0004999446233396377
+    },
+    "random-00": {
+      "min_pair_information": 44.843708980296334,
+      "max_pair_risk": 2.393579579094761e-06
+    },
+    "random-01": {
+      "min_pair_information": 9.217582458231306,
+      "max_pair_risk": 0.00026664877567619165
+    },
+    "random-02": {
+      "min_pair_information": 34.93656691515805,
+      "max_pair_risk": 6.45508778906168e-06
+    }
+  },
+  "expiry_40": {
+    "maximin": {
+      "min_pair_information": 51.69688615456573,
+      "max_pair_risk": 7.387376084460275e-07
+    },
+    "uniform": {
+      "min_pair_information": 47.26265100855721,
+      "max_pair_risk": 1.5236239031689188e-06
+    },
+    "d-optimal": {
+      "min_pair_information": 50.84956227448768,
+      "max_pair_risk": 1.069204343917042e-06
+    },
+    "c-optimal": {
+      "min_pair_information": 7.922058752833238,
+      "max_pair_risk": 0.0003293334724111717
+    },
+    "near-atm": {
+      "min_pair_information": 8.674289346876687,
+      "max_pair_risk": 0.0002911385426542179
+    },
+    "random-00": {
+      "min_pair_information": 32.708984872944235,
+      "max_pair_risk": 1.2486123844166073e-05
+    },
+    "random-01": {
+      "min_pair_information": 14.839816707826445,
+      "max_pair_risk": 0.0001469188468467091
+    },
+    "random-02": {
+      "min_pair_information": 47.10227486125402,
+      "max_pair_risk": 1.2486459531905637e-06
+    }
+  },
+  "expiry_80": {
+    "maximin": {
+      "min_pair_information": 53.558754830310505,
+      "max_pair_risk": 5.762438338471998e-07
+    },
+    "uniform": {
+      "min_pair_information": 41.50088728886752,
+      "max_pair_risk": 2.9088255270971877e-06
+    },
+    "d-optimal": {
+      "min_pair_information": 57.86523853793514,
+      "max_pair_risk": 3.249798840390794e-07
+    },
+    "c-optimal": {
+      "min_pair_information": 11.332585886424301,
+      "max_pair_risk": 0.00021030197492347288
+    },
+    "near-atm": {
+      "min_pair_information": 24.861445924087725,
+      "max_pair_risk": 2.6176681452302513e-05
+    },
+    "random-00": {
+      "min_pair_information": 49.203288662813954,
+      "max_pair_risk": 1.3327018958061936e-06
+    },
+    "random-01": {
+      "min_pair_information": 15.57655550626803,
+      "max_pair_risk": 0.00011035796988810227
+    },
+    "random-02": {
+      "min_pair_information": 39.02693036260081,
+      "max_pair_risk": 4.069218520367848e-06
+    }
+  },
+  "global_40": {
+    "maximin": {
+      "min_pair_information": 54.91335090081007,
+      "max_pair_risk": 4.811147255105388e-07
+    },
+    "uniform": {
+      "min_pair_information": 51.712947821029445,
+      "max_pair_risk": 7.371546261461573e-07
+    },
+    "d-optimal": {
+      "min_pair_information": 51.426022697777114,
+      "max_pair_risk": 7.659553190181534e-07
+    },
+    "c-optimal": {
+      "min_pair_information": 10.41460301017239,
+      "max_pair_risk": 0.00022036945670273253
+    },
+    "near-atm": {
+      "min_pair_information": 9.094275671126711,
+      "max_pair_risk": 0.00027199813294691885
+    },
+    "random-00": {
+      "min_pair_information": 55.783297659208785,
+      "max_pair_risk": 5.53837239103597e-07
+    },
+    "random-01": {
+      "min_pair_information": 15.05333691351585,
+      "max_pair_risk": 0.00010828127807823808
+    },
+    "random-02": {
+      "min_pair_information": 53.057427024276194,
+      "max_pair_risk": 5.65204289164814e-07
+    }
+  }
+}

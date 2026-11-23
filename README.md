@@ -1,5 +1,33 @@
 # Beyond calibration: Heston pricing uncertainty
 
+## Coverage-aware calibration uncertainty
+
+[Confidence-set note](research/CONFIDENCE.md) separates confidence regions
+with finite-sample coverage under known Gaussian quote covariance from
+numerical optimizer witness ranges. Exact rank-calibrated finite-library
+tests work when the truth belongs to the library but fail badly off-grid.
+A continuous one-parameter matched-drift confidence cover uses a new
+linear price modulus derived by stopped Girsanov relative entropy and
+a dual-norm cell rejection criterion.
+
+On 1,200 fresh non-grid synthetic observations with mixed maturities,
+the 4,096-cell directional cover achieved 98.92% observed coverage
+and mean nonempty variance interval width 0.002703. The true mathematical
+coverage guarantee requires exact anchor prices or verified numerical
+error enclosures, not merely numerical quadrature refinement.
+
+The [internal proof audit](research/PROOF_AUDIT.md) records assumptions
+and outstanding checks. A separate numerical experiment demonstrates
+the effect of correlated quote noise on the earlier independent-noise
+design objective.
+
+A joint-drift extension covers two unknown coordinates, but produced
+near-vacuous intervals at the tested grid resolution. The
+[Fourier error note](research/FOURIER_ERROR.md) derives analytic tail
+and Simpson discretization bounds. Four test prices had error budgets
+below $0.000004 and refinement disagreement below $0.000000009;
+certified floating-point nodal evaluation remains open.
+
 ## Sharp separation theorem
 
 [Sharp-rate proof](research/SHARP_RATE.md) strengthens the earlier
@@ -179,6 +207,13 @@ python -m research.pair_design
 python -m research.pair_risk_design
 python -m research.pair_design_continuous
 python -m research.coverage_design
+python -m research.confidence_study
+python -m research.continuous_confidence
+python -m research.continuous_confidence --cells 4096 --suffix _fine
+python -m research.correlated_design
+python -m research.audit_sharp_rate
+python -m research.joint_drift_confidence
+python -m research.enclosed_fourier_check
 python -m research.confirmatory
 python -m research.plot_confirmatory
 python -m research.nonlinear_extrema

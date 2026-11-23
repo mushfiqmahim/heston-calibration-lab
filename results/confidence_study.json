@@ -1,0 +1,70 @@
+{
+  "short": {
+    "residual": {
+      "library": {
+        "trials": 3000,
+        "model_coverage": 0.9473333333333334,
+        "target_coverage": 0.949,
+        "mean_nonempty_width": 0.0063352123975154145,
+        "empty_fraction": 0.031
+      },
+      "off_library": {
+        "trials": 800,
+        "model_coverage": null,
+        "target_coverage": 0.0,
+        "mean_nonempty_width": null,
+        "empty_fraction": 1.0
+      }
+    },
+    "rank-lr": {
+      "library": {
+        "trials": 3000,
+        "model_coverage": 0.9486666666666667,
+        "target_coverage": 0.956,
+        "mean_nonempty_width": 0.003862107730770643,
+        "empty_fraction": 0.0
+      },
+      "off_library": {
+        "trials": 800,
+        "model_coverage": null,
+        "target_coverage": 0.06,
+        "mean_nonempty_width": 0.002626973465934748,
+        "empty_fraction": 0.0
+      }
+    }
+  },
+  "full": {
+    "residual": {
+      "library": {
+        "trials": 3000,
+        "model_coverage": 0.9523333333333334,
+        "target_coverage": 0.9523333333333334,
+        "mean_nonempty_width": 0.0003443171240884167,
+        "empty_fraction": 0.04633333333333333
+      },
+      "off_library": {
+        "trials": 800,
+        "model_coverage": null,
+        "target_coverage": 0.0,
+        "mean_nonempty_width": null,
+        "empty_fraction": 1.0
+      }
+    },
+    "rank-lr": {
+      "library": {
+        "trials": 3000,
+        "model_coverage": 0.9836666666666667,
+        "target_coverage": 0.9836666666666667,
+        "mean_nonempty_width": 5.298706920299783e-06,
+        "empty_fraction": 0.0
+      },
+      "off_library": {
+        "trials": 800,
+        "model_coverage": null,
+        "target_coverage": 0.0,
+        "mean_nonempty_width": 2.1841654314194366e-06,
+        "empty_fraction": 0.0
+      }
+    }
+  }
+}

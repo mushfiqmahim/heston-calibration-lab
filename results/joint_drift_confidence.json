@@ -1,0 +1,54 @@
+{
+  "cells": 8192,
+  "kappa_bounds": [
+    0.4,
+    6.0
+  ],
+  "initial_drift_bounds": [
+    0.015,
+    0.04
+  ],
+  "fixed_diffusion": [
+    0.04,
+    0.15,
+    -0.65
+  ],
+  "results": {
+    "short": {
+      "median_cell_radius": 7.5167480627816,
+      "refinement_sample_max": 9.166001291305292e-12,
+      "methods": {
+        "unbuffered_grid": {
+          "trials": 600,
+          "coverage": 0.9566666666666667,
+          "empty_fraction": 0.03833333333333333,
+          "mean_nonempty_width": 0.015134234299853316
+        },
+        "directional_cells": {
+          "trials": 600,
+          "coverage": 1.0,
+          "empty_fraction": 0.0,
+          "mean_nonempty_width": 0.015495645362169548
+        }
+      }
+    },
+    "spread": {
+      "median_cell_radius": 67.87448102738092,
+      "refinement_sample_max": 8.532197171007283e-11,
+      "methods": {
+        "unbuffered_grid": {
+          "trials": 600,
+          "coverage": 0.96,
+          "empty_fraction": 0.02666666666666667,
+          "mean_nonempty_width": 0.002794813836053735
+        },
+        "directional_cells": {
+          "trials": 600,
+          "coverage": 1.0,
+          "empty_fraction": 0.0,
+          "mean_nonempty_width": 0.015485129697196181
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "price": 4.189461318461042,
+    "cutoff": 256.0,
+    "panels": 6367,
+    "tail_bound": 5.577335069506419e-10,
+    "discretization_bound": 2.4922037995376266e-06,
+    "analytic_error_budget": 2.4927615330445774e-06,
+    "params": [
+      0.04,
+      2.0,
+      0.05,
+      0.45,
+      -0.65
+    ],
+    "strike": 100.0,
+    "maturity": 0.25,
+    "refined_price": 4.189461327161531,
+    "observed_difference": 8.700489217972063e-09
+  },
+  {
+    "price": 25.551268601095146,
+    "cutoff": 256.0,
+    "panels": 6159,
+    "tail_bound": 1.3799700375505038e-06,
+    "discretization_bound": 2.4926014705348777e-06,
+    "analytic_error_budget": 3.872571508085381e-06,
+    "params": [
+      0.06,
+      0.4,
+      0.025,
+      0.6,
+      -0.8
+    ],
+    "strike": 75.0,
+    "maturity": 0.25,
+    "refined_price": 25.551268609938234,
+    "observed_difference": 8.843088039611757e-09
+  },
+  {
+    "price": 0.04486307366890685,
+    "cutoff": 256.0,
+    "panels": 6414,
+    "tail_bound": 6.75263527142275e-08,
+    "discretization_bound": 2.4921199475171236e-06,
+    "analytic_error_budget": 2.5596463002313512e-06,
+    "params": [
+      0.04,
+      0.5,
+      0.1,
+      0.15,
+      -0.65
+    ],
+    "strike": 105.0,
+    "maturity": 0.02,
+    "refined_price": 0.04486308236568526,
+    "observed_difference": 8.696778408534556e-09
+  },
+  {
+    "price": 5.502771417823283,
+    "cutoff": 64.0,
+    "panels": 1748,
+    "tail_bound": 3.2578389271223623e-09,
+    "discretization_bound": 2.4356196803496203e-06,
+    "analytic_error_budget": 2.4388775192767425e-06,
+    "params": [
+      0.04,
+      2.0,
+      0.04,
+      0.45,
+      0.0
+    ],
+    "strike": 120.0,
+    "maturity": 2.0,
+    "refined_price": 5.502771426551053,
+    "observed_difference": 8.727770506311572e-09
+  }
+]

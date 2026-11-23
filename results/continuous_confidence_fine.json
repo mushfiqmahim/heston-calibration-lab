@@ -1,0 +1,71 @@
+{
+  "cells": 4096,
+  "kappa_interval": [
+    0.4,
+    6.0
+  ],
+  "fixed_initial_variance": 0.04,
+  "fixed_initial_drift": 0.03,
+  "fixed_xi": 0.2,
+  "fixed_rho": -0.65,
+  "diagnostics": {
+    "short": {
+      "numerical_refinement_max": 1.4637180356658064e-12,
+      "declared_numerical_buffer": 1e-05,
+      "median_cell_radius": 0.08920182625709219
+    },
+    "spread": {
+      "numerical_refinement_max": 1.6619594589428743e-11,
+      "declared_numerical_buffer": 1e-05,
+      "median_cell_radius": 1.3274428260906306
+    }
+  },
+  "summary": {
+    "short": {
+      "unbuffered_grid": {
+        "trials": 1200,
+        "target_coverage": 0.9475,
+        "true_cell_acceptance": 0.9475,
+        "empty_fraction": 0.050833333333333335,
+        "mean_nonempty_width": 0.008995386070644965
+      },
+      "outer_cells": {
+        "trials": 1200,
+        "target_coverage": 0.9583333333333334,
+        "true_cell_acceptance": 0.9583333333333334,
+        "empty_fraction": 0.035833333333333335,
+        "mean_nonempty_width": 0.00897835071573259
+      },
+      "directional_cells": {
+        "trials": 1200,
+        "target_coverage": 0.9541666666666667,
+        "true_cell_acceptance": 0.9541666666666667,
+        "empty_fraction": 0.04416666666666667,
+        "mean_nonempty_width": 0.008985080011779958
+      }
+    },
+    "spread": {
+      "unbuffered_grid": {
+        "trials": 1200,
+        "target_coverage": 0.9433333333333334,
+        "true_cell_acceptance": 0.9441666666666667,
+        "empty_fraction": 0.041666666666666664,
+        "mean_nonempty_width": 0.0021944175654229083
+      },
+      "outer_cells": {
+        "trials": 1200,
+        "target_coverage": 0.9991666666666666,
+        "true_cell_acceptance": 0.9991666666666666,
+        "empty_fraction": 0.0008333333333333334,
+        "mean_nonempty_width": 0.0033244588991185498
+      },
+      "directional_cells": {
+        "trials": 1200,
+        "target_coverage": 0.9891666666666666,
+        "true_cell_acceptance": 0.9891666666666666,
+        "empty_fraction": 0.0075,
+        "mean_nonempty_width": 0.0027030656892589743
+      }
+    }
+  }
+}
