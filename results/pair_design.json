@@ -1,0 +1,64 @@
+{
+  "library_models": 30,
+  "heldout_models": 8,
+  "candidate_quotes": 66,
+  "target_separated_pairs": 372,
+  "min_target_gap": 0.004,
+  "budget": 8,
+  "noise_sd": 0.1,
+  "optimization": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "minimum_pair_information": 143.65992349919787,
+    "relative_mip_gap": 0.0,
+    "optimizer_upper_bound": 143.65992349919802
+  },
+  "fixed": [
+    {
+      "method": "maximin",
+      "min_pair_information": 143.65992349919787,
+      "worst_pair_risk_lower": 4.934455027573641e-12,
+      "in_library_rmse": 2.734438116826093e-05,
+      "heldout_parameter_rmse": 0.010147235522714222,
+      "quotes": "0.5y@105;2y@75;2y@80;2y@90;2y@95;2y@100;2y@120;2y@125"
+    },
+    {
+      "method": "uniform",
+      "min_pair_information": 35.07774967642353,
+      "worst_pair_risk_lower": 6.331354964661073e-06,
+      "in_library_rmse": 0.0003425193223054455,
+      "heldout_parameter_rmse": 0.011174387351525284,
+      "quotes": "0.08y@100;0.25y@90;0.25y@110;0.5y@100;1y@85;1y@115;2y@90;2y@110"
+    },
+    {
+      "method": "d-optimal",
+      "min_pair_information": 84.63425379950718,
+      "worst_pair_risk_lower": 1.2445405386200973e-08,
+      "in_library_rmse": 8.295969351620803e-05,
+      "heldout_parameter_rmse": 0.01103690333738877,
+      "quotes": "2y@120;0.5y@100;2y@80;1y@125;0.5y@85;0.5y@105;2y@110;2y@75"
+    },
+    {
+      "method": "c-optimal",
+      "min_pair_information": 6.61171493077379,
+      "worst_pair_risk_lower": 0.0004104071384165067,
+      "in_library_rmse": 0.0011281862292425952,
+      "heldout_parameter_rmse": 0.01164290175094445,
+      "quotes": "1y@90;0.25y@125;0.25y@120;0.5y@110;0.25y@115;0.25y@75;0.5y@125;1y@125"
+    },
+    {
+      "method": "near-atm",
+      "min_pair_information": 5.478407801345832,
+      "worst_pair_risk_lower": 0.0004999446233396377,
+      "in_library_rmse": 0.0007118855625525659,
+      "heldout_parameter_rmse": 0.011215098125930224,
+      "quotes": "2y@100;1y@100;0.5y@100;0.25y@100;0.08y@100;0.02y@100;2y@95;2y@105"
+    }
+  ],
+  "random_mean": {
+    "min_pair_information": 27.089021847221705,
+    "worst_pair_risk_lower": 0.0001858130853874883,
+    "in_library_rmse": 0.0006207379958586216,
+    "heldout_parameter_rmse": 0.010494630467834352
+  }
+}

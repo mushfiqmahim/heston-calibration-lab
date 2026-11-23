@@ -158,8 +158,9 @@ two models is at least
     D^2 = sum_i (C_i-C'_i)^2/sigma_i^2.
 
 In fact equality holds in the two-model experiment when the two
-hypotheses are known: choose the model with larger Gaussian likelihood.
-Its two error probabilities are both Phi(-D/2). To see the lower bound,
+hypotheses are known: choose the model with larger Gaussian likelihood
+if D>0 (choose the midpoint target if D=0).
+The classifier's two error probabilities are both Phi(-D/2). To see the lower bound,
 sum the two absolute risks and integrate against the smaller density;
 the pointwise triangle inequality gives Delta(1-TV), and maximum risk
 is at least half that sum. For equal-covariance normals, whiten and

@@ -1,0 +1,14 @@
+{
+  "correlated": {
+    "predicted_order": 2.0,
+    "observed_loglog_slope": 2.0052185807779637,
+    "smallest_maturity_coefficient_relative_error": 0.0409640123165648,
+    "smallest_maturity_price_gap": 2.438797377379842e-07
+  },
+  "uncorrelated": {
+    "predicted_order": 2.5,
+    "observed_loglog_slope": 2.4970652599477035,
+    "smallest_maturity_coefficient_relative_error": 0.011297544750332872,
+    "smallest_maturity_price_gap": 5.79556314050933e-09
+  }
+}

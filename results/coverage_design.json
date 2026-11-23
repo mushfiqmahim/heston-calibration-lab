@@ -1,0 +1,122 @@
+{
+  "library_models": 62,
+  "pairs": 1670,
+  "coverage": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "minimum_pair_information": 54.60310360589015,
+    "relative_mip_gap": 0.0,
+    "optimizer_upper_bound": 54.60310360589015
+  },
+  "unrestricted": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "minimum_pair_information": 58.82254280993287,
+    "relative_mip_gap": 0.00046290990960447953,
+    "optimizer_upper_bound": 58.8497723479096
+  },
+  "metrics": {
+    "extended-coverage": {
+      "fits": 16,
+      "variance_rmse": 0.001798168147881144,
+      "common_holdout_rmse": 0.0898591383173905,
+      "success_fraction": 1.0,
+      "extended_min_pair_information": 54.60310360589015,
+      "quotes": [
+        "0.25y@90",
+        "0.25y@95",
+        "0.5y@125",
+        "1y@125",
+        "2y@75",
+        "2y@90",
+        "2y@100",
+        "2y@125"
+      ]
+    },
+    "extended-unrestricted": {
+      "fits": 16,
+      "variance_rmse": 0.0025280281750419257,
+      "common_holdout_rmse": 0.08735104186247017,
+      "success_fraction": 1.0,
+      "extended_min_pair_information": 58.82254280993287,
+      "quotes": [
+        "0.5y@95",
+        "0.5y@125",
+        "1y@95",
+        "1y@125",
+        "2y@75",
+        "2y@80",
+        "2y@105",
+        "2y@125"
+      ]
+    },
+    "maximin": {
+      "fits": 16,
+      "variance_rmse": 0.004625618922089254,
+      "common_holdout_rmse": 0.11985578417300972,
+      "success_fraction": 0.75,
+      "extended_min_pair_information": 30.33666109700286,
+      "quotes": [
+        "0.5y@105",
+        "2y@75",
+        "2y@80",
+        "2y@90",
+        "2y@95",
+        "2y@100",
+        "2y@120",
+        "2y@125"
+      ]
+    },
+    "uniform": {
+      "fits": 16,
+      "variance_rmse": 0.0022146061211241225,
+      "common_holdout_rmse": 0.07890819117190448,
+      "success_fraction": 1.0,
+      "extended_min_pair_information": 8.746392113768023,
+      "quotes": [
+        "0.08y@100",
+        "0.25y@90",
+        "0.25y@110",
+        "0.5y@100",
+        "1y@85",
+        "1y@115",
+        "2y@90",
+        "2y@110"
+      ]
+    },
+    "d-optimal": {
+      "fits": 16,
+      "variance_rmse": 0.0015617483120015452,
+      "common_holdout_rmse": 0.06771745403506813,
+      "success_fraction": 1.0,
+      "extended_min_pair_information": 35.355486961963486,
+      "quotes": [
+        "2y@120",
+        "0.5y@100",
+        "2y@80",
+        "1y@125",
+        "0.5y@85",
+        "0.5y@105",
+        "2y@110",
+        "2y@75"
+      ]
+    },
+    "c-optimal": {
+      "fits": 16,
+      "variance_rmse": 0.003918896989994561,
+      "common_holdout_rmse": 0.18487709614605838,
+      "success_fraction": 1.0,
+      "extended_min_pair_information": 6.61171493077379,
+      "quotes": [
+        "1y@90",
+        "0.25y@125",
+        "0.25y@120",
+        "0.5y@110",
+        "0.25y@115",
+        "0.25y@75",
+        "0.5y@125",
+        "1y@125"
+      ]
+    }
+  }
+}

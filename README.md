@@ -1,5 +1,35 @@
 # Beyond calibration: Heston pricing uncertainty
 
+## Sharp separation theorem
+
+[Sharp-rate proof](research/SHARP_RATE.md) strengthens the earlier
+matched-drift result: the maximum near-money vanilla quote gap for a
+fixed matched-drift Heston pair is of order T^2 for nonzero correlation
+and T^(5/2) for zero correlation. Both upper and lower order bounds are
+derived, using a scaled Riccati expansion, stopped moment estimates,
+Fourier domination and static replication. In the ideal two-model
+Gaussian experiment the corresponding oracle separation thresholds are
+n*T^4 and n*T^5. Numerical log-log slopes are 2.005 and 2.497.
+These working derivations still require independent review and a
+comprehensive mathematical priority search.
+
+![Sharp separation rates](results/sharp_rate.png)
+
+## Nonlocal target-aware quote selection
+
+[Pair-design note](research/PAIR_DESIGN.md) develops finite-library
+maximin and worst-binary-risk optimization as mixed-integer linear
+programs. An eight-contract finite optimum attains minimum pair
+information 143.66 versus 35.08 for a uniform grid. However, when all
+five parameters are calibrated continuously on held-out models, the
+original maximin policy performs worse than D-optimal selection.
+A separate exploratory extended-library, maturity-coverage policy
+improves upon the original maximin but still trails D-optimal
+selection in target RMSE. Both the success and negative transfer
+are reported.
+
+[Working manuscript plan](research/PAPER_PLAN.md)
+
 ## Mathematical results: exact identification versus noisy inference
 
 The [theory note](research/THEORY.md) derives five propositions. In
@@ -143,6 +173,12 @@ python -m research.quadrature_stress
 python -m research.short_maturity
 python -m research.plot_theory
 python -m research.model_misspecification
+python -m research.sharp_rate
+python -m research.plot_sharp_rate
+python -m research.pair_design
+python -m research.pair_risk_design
+python -m research.pair_design_continuous
+python -m research.coverage_design
 python -m research.confirmatory
 python -m research.plot_confirmatory
 python -m research.nonlinear_extrema

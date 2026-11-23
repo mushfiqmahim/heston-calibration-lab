@@ -1,0 +1,152 @@
+{
+  "all": {
+    "maximin": {
+      "fits": 36,
+      "variance_rmse": 0.004589216347266308,
+      "mean_common_holdout_rmse": 0.14955381498950804,
+      "success_fraction": 0.8333333333333334
+    },
+    "uniform": {
+      "fits": 36,
+      "variance_rmse": 0.002342009597864909,
+      "mean_common_holdout_rmse": 0.0771738112789902,
+      "success_fraction": 1.0
+    },
+    "d-optimal": {
+      "fits": 36,
+      "variance_rmse": 0.001171834583842798,
+      "mean_common_holdout_rmse": 0.06300840680764064,
+      "success_fraction": 1.0
+    },
+    "c-optimal": {
+      "fits": 36,
+      "variance_rmse": 0.002712479600910132,
+      "mean_common_holdout_rmse": 0.16716346724527678,
+      "success_fraction": 1.0
+    },
+    "near-atm": {
+      "fits": 36,
+      "variance_rmse": 0.00411147651932085,
+      "mean_common_holdout_rmse": 0.1770046746840414,
+      "success_fraction": 1.0
+    },
+    "random-00": {
+      "fits": 36,
+      "variance_rmse": 0.0031093099977658285,
+      "mean_common_holdout_rmse": 0.1305667280552268,
+      "success_fraction": 1.0
+    },
+    "random-01": {
+      "fits": 36,
+      "variance_rmse": 0.0027110527888694505,
+      "mean_common_holdout_rmse": 0.11418199139125867,
+      "success_fraction": 1.0
+    },
+    "random-02": {
+      "fits": 36,
+      "variance_rmse": 0.0024871110042868506,
+      "mean_common_holdout_rmse": 0.09638302173438802,
+      "success_fraction": 1.0
+    }
+  },
+  "matched_diffusion": {
+    "maximin": {
+      "fits": 24,
+      "variance_rmse": 0.004738004373848019,
+      "mean_common_holdout_rmse": 0.1653058046479002,
+      "success_fraction": 0.8333333333333334
+    },
+    "uniform": {
+      "fits": 24,
+      "variance_rmse": 0.0024517419709373265,
+      "mean_common_holdout_rmse": 0.08202251380966719,
+      "success_fraction": 1.0
+    },
+    "d-optimal": {
+      "fits": 24,
+      "variance_rmse": 0.0011328180174524118,
+      "mean_common_holdout_rmse": 0.06448372645218284,
+      "success_fraction": 1.0
+    },
+    "c-optimal": {
+      "fits": 24,
+      "variance_rmse": 0.002511933345810485,
+      "mean_common_holdout_rmse": 0.16342612535123632,
+      "success_fraction": 1.0
+    },
+    "near-atm": {
+      "fits": 24,
+      "variance_rmse": 0.0040653947928558625,
+      "mean_common_holdout_rmse": 0.2026987131332151,
+      "success_fraction": 1.0
+    },
+    "random-00": {
+      "fits": 24,
+      "variance_rmse": 0.0031971561033673633,
+      "mean_common_holdout_rmse": 0.13686579600385596,
+      "success_fraction": 1.0
+    },
+    "random-01": {
+      "fits": 24,
+      "variance_rmse": 0.0027255997342437934,
+      "mean_common_holdout_rmse": 0.11140207652106303,
+      "success_fraction": 1.0
+    },
+    "random-02": {
+      "fits": 24,
+      "variance_rmse": 0.0023528219435714633,
+      "mean_common_holdout_rmse": 0.09791968004578284,
+      "success_fraction": 1.0
+    }
+  },
+  "different_diffusion": {
+    "maximin": {
+      "fits": 12,
+      "variance_rmse": 0.004276137176569877,
+      "mean_common_holdout_rmse": 0.11804983567272376,
+      "success_fraction": 0.8333333333333334
+    },
+    "uniform": {
+      "fits": 12,
+      "variance_rmse": 0.0021054570727903174,
+      "mean_common_holdout_rmse": 0.06747640621763627,
+      "success_fraction": 1.0
+    },
+    "d-optimal": {
+      "fits": 12,
+      "variance_rmse": 0.0012462084714607129,
+      "mean_common_holdout_rmse": 0.060057767518556245,
+      "success_fraction": 1.0
+    },
+    "c-optimal": {
+      "fits": 12,
+      "variance_rmse": 0.0030745761477757308,
+      "mean_common_holdout_rmse": 0.1746381510333577,
+      "success_fraction": 1.0
+    },
+    "near-atm": {
+      "fits": 12,
+      "variance_rmse": 0.004202124208447551,
+      "mean_common_holdout_rmse": 0.12561659778569387,
+      "success_fraction": 1.0
+    },
+    "random-00": {
+      "fits": 12,
+      "variance_rmse": 0.002925715585633924,
+      "mean_common_holdout_rmse": 0.11796859215796844,
+      "success_fraction": 1.0
+    },
+    "random-01": {
+      "fits": 12,
+      "variance_rmse": 0.002681722179773812,
+      "mean_common_holdout_rmse": 0.11974182113165004,
+      "success_fraction": 1.0
+    },
+    "random-02": {
+      "fits": 12,
+      "variance_rmse": 0.002735986338897079,
+      "mean_common_holdout_rmse": 0.09330970511159836,
+      "success_fraction": 1.0
+    }
+  }
+}
