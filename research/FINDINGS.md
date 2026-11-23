@@ -1,5 +1,48 @@
 # Preliminary findings
 
+## Mathematical identifiability contribution
+
+[Theory note](THEORY.md) gives five proved propositions, including an
+explicit common-noise short-maturity coupling bound, its refined O(T^2)
+version for matched initial variance drift, a finite-sample two-point
+minimax risk lower bound, and exact parameter identification from
+idealized variance instruments or exact short-time transform derivatives.
+Originality and external mathematical review remain open.
+
+For the explicit matched-drift pair (v0=0.04, xi=0.45, rho=-0.65,
+kappa=0.5 or 4, theta=0.10 or 0.0475), the one-year fair continuous
+variance strikes are 0.05278368 and 0.04565934. The nine one-day near-ATM
+vanilla calls differ numerically by at most $0.00001578; refined Fourier
+quadrature differs by at most $0.00000000000031 in this calculation.
+Under independent Gaussian $0.10 quote noise the analytic stopped
+coupling bound implies minimax annualized variance absolute error
+at least 0.00350134, or 98.3% of the two-model half-gap. This is a
+mathematical lower bound under the specified two-model observation
+experiment; the smaller observed numerical price difference is not
+treated as a certified price error bound.
+
+## Model misspecification experiment
+
+We then generated synthetic option prices from Heston plus independent
+compensated normal log jumps (Bates-style), and fitted ordinary Heston
+to the same sparse and full panels. The true annualized expected log
+quadratic variation is integrated variance plus jump intensity times the
+second moment of the log jump. This differs from the log-contract
+functional under jumps: these are deliberately reported separately.
+There are 60 final fits, all with reported optimizer convergence.
+
+| Jump intensity per year | Full-panel holdout RMSE ($) | Full-panel log-QV RMSE |
+|---:|---:|---:|
+| 0 | 0.01375 | 0.000331 |
+| 0.5 | 0.04406 | 0.002804 |
+| 1.5 | 0.06851 | 0.005970 |
+
+Each row aggregates ten fits across two generating regimes and five
+independent quote-noise draws. Even with all 44 calibration quotes,
+omitted jumps lead to a materially larger error in the log-QV target.
+This is a controlled misspecification example, not an estimate of actual
+SPX market risk or empirical trading performance.
+
 ## Summary
 
 An exact fit is not sufficient evidence that a stochastic-volatility model

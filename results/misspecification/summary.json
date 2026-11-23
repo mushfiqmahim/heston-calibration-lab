@@ -1,0 +1,60 @@
+{
+  "sparse": {
+    "0.0": {
+      "fits": 10,
+      "success_fraction": 1.0,
+      "mean_train_rmse": 0.015724392109758505,
+      "mean_holdout_rmse": 0.20230316926740466,
+      "qv_rmse": 0.0036200816949498375,
+      "mean_qv_bias": -0.000499781738941614,
+      "mean_log_contract_bias": -0.000499781738941614
+    },
+    "0.5": {
+      "fits": 10,
+      "success_fraction": 1.0,
+      "mean_train_rmse": 0.01529161790878707,
+      "mean_holdout_rmse": 0.38552613195794405,
+      "qv_rmse": 0.009669577778980256,
+      "mean_qv_bias": 0.0045705542088433785,
+      "mean_log_contract_bias": 0.0053947969875586055
+    },
+    "1.5": {
+      "fits": 10,
+      "success_fraction": 1.0,
+      "mean_train_rmse": 0.03126622371335108,
+      "mean_holdout_rmse": 0.4599393517300655,
+      "qv_rmse": 0.006937033700458864,
+      "mean_qv_bias": 0.0036132748521095492,
+      "mean_log_contract_bias": 0.006086003188255237
+    }
+  },
+  "full": {
+    "0.0": {
+      "fits": 10,
+      "success_fraction": 1.0,
+      "mean_train_rmse": 0.0455980123124737,
+      "mean_holdout_rmse": 0.013752688624046544,
+      "qv_rmse": 0.00033142854670968624,
+      "mean_qv_bias": 0.00010720040447470062,
+      "mean_log_contract_bias": 0.00010720040447470062
+    },
+    "0.5": {
+      "fits": 10,
+      "success_fraction": 1.0,
+      "mean_train_rmse": 0.0638531744209797,
+      "mean_holdout_rmse": 0.0440619632514823,
+      "qv_rmse": 0.0028041004741793667,
+      "mean_qv_bias": -0.002114640144650056,
+      "mean_log_contract_bias": -0.001290397365934829
+    },
+    "1.5": {
+      "fits": 10,
+      "success_fraction": 1.0,
+      "mean_train_rmse": 0.09816796258959423,
+      "mean_holdout_rmse": 0.0685092082117846,
+      "qv_rmse": 0.005970269284349422,
+      "mean_qv_bias": -0.005049061083551654,
+      "mean_log_contract_bias": -0.0025763327474059654
+    }
+  }
+}

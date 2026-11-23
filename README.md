@@ -1,5 +1,39 @@
 # Beyond calibration: Heston pricing uncertainty
 
+## Mathematical results: exact identification versus noisy inference
+
+The [theory note](research/THEORY.md) derives five propositions. In
+particular, two models with equal initial variance, volatility diffusion
+and initial variance drift have vanilla price differences of order
+O(T^2) as maturity T tends to zero, uniformly on bounded strike sets.
+For independent Gaussian quote noise bounded away from zero, a fixed
+long-horizon variance target remains non-identifiable in minimax risk
+when n times the fourth power of the maximum observed maturity tends
+to zero. Conversely, an exact continuum of calls for maturities near
+zero identifies all five parameters from the first four maturity
+derivatives of the characteristic log transform (including degenerate
+drift and correlation cases).
+
+In the explicit matched-drift example, nine one-day options have a
+maximum numerical price gap of about $0.00001578. Yet the one-year
+variance strikes differ by 0.00712434 (volatility equivalents 22.97%
+and 21.37%). The analytic two-point risk lower bound under $0.10 quote
+noise is 0.00350134 annualized variance units. See the precise
+assumptions, proofs, numerical checks and limits in the theory note.
+
+![Short-maturity identification](results/short_maturity.png)
+
+## Model misspecification
+
+60 additional fits compare ordinary Heston calibration to synthetic
+Heston-plus-jump quotes. Full-panel expected log-quadratic-variation
+RMSE increases from 0.000331 without jumps to 0.005970 at a jump
+intensity of 1.5 per year. The associated vanilla holdout RMSE increases
+from $0.01375 to $0.06851. Expected log-QV and the log-contract functional
+are distinct in the jump model and reported independently.
+See [findings](research/FINDINGS.md) and
+[`results/misspecification/summary.json`](results/misspecification/summary.json).
+
 An independent quantitative research project on choosing which European options
 to observe when the ultimate goal is valuing a path-dependent derivative.
 
@@ -106,6 +140,9 @@ python -m research.barrier_profile
 python -m research.convergence
 python -m research.reference_check
 python -m research.quadrature_stress
+python -m research.short_maturity
+python -m research.plot_theory
+python -m research.model_misspecification
 python -m research.confirmatory
 python -m research.plot_confirmatory
 python -m research.nonlinear_extrema

@@ -1,0 +1,155 @@
+"""Finite-sample Heston identifiability bounds under common diffusion parameters."""
+from math import exp, sqrt
+import numpy as np
+from scipy.optimize import brentq
+from scipy.special import ndtr
+
+
+def integrated_difference_bound(p, q, t):
+    """Upper bound on E integral_0^t |V_s - V'_s| ds, using shared Brownian motion.
+
+    Both models must share initial variance, vol-of-vol and correlation.
+    The argument works even when the Feller positivity condition fails.
+    """
+    p,q=np.asarray(p,float),np.asarray(q,float)
+    if t<0 or not np.allclose(p[[0,3,4]],q[[0,3,4]],rtol=0,atol=1e-12):
+        raise ValueError("Requires nonnegative time and common v0, xi, rho")
+    v0,kappa,theta,xi,_=p
+    _,k2,th2,_,_=q
+    a=kappa*(theta-v0)
+    a2=k2*(th2-v0)
+    dk=abs(kappa-k2)
+    drift_mismatch=abs(a-a2)*t*t/2
+    # Either process can serve as the reference; use the tighter bound.
+    b=min(abs(a)*t**3/6+4*xi*sqrt(max(v0,theta))*t**2.5/15,
+          abs(a2)*t**3/6+4*xi*sqrt(max(v0,th2))*t**2.5/15)
+    return drift_mismatch+dk*b
+
+
+def put_call_difference_bound(p,q,t,strike,rate):
+    """Uniform-in-log-price Lipschitz put payoff bound, also valid for calls."""
+    b=integrated_difference_bound(p,q,t)
+    return strike*exp(-rate*t)*(b/2+sqrt(b))
+
+
+def matched_drift_stopped_bound(p,q,t,strike,rate):
+    """Sharper O(t^2) bound for common positive v0 and matched initial drift.
+
+    Stop both variance paths on exit from a positive corridor, use L2
+    stability inside, and account explicitly for the probability of exit.
+    """
+    p,q=np.asarray(p,float),np.asarray(q,float)
+    v0,k,theta,xi,_=p
+    _,kp,thetap,_,_=q
+    if v0<=0 or xi<=0 or not np.allclose(p[[0,3,4]],q[[0,3,4]],rtol=0,atol=1e-12):
+        raise ValueError("Requires common positive v0 and xi, and common rho")
+    if abs(k*(theta-v0)-kp*(thetap-v0))>1e-12:
+        raise ValueError("Requires matched initial variance drift")
+    if t<0:raise ValueError("Nonnegative maturity required")
+    if t==0:return 0.
+    bounds=[put_call_difference_bound(p,q,t,strike,rate)]
+    for eta in [.25,.4,.5,.6,.7,.8,.9,.95]:
+        low,high=v0*(1-eta),v0*(1+eta)
+        L=max(k*max(abs(theta-low),abs(theta-high)),
+              kp*max(abs(thetap-low),abs(thetap-high)))
+        exit_margin=eta*v0-L*t
+        if exit_margin<=0:continue
+        exit_bound=min(1.,4*exp(-exit_margin**2/(2*xi**2*high*t)))
+        lam=xi**2/(4*low)
+        A=abs(k-kp)*exp(lam*t/2)*2*xi*sqrt(2*high)/3
+        B=abs(k-kp)*exp(lam*t/2)*sqrt(2)*L/2
+        # sqrt(E D_{s∧tau}^2) <= A*s^(3/2)+B*s^2 for all s<=t.
+        drift=(2*A*t**2.5/5+B*t**3/3)/2
+        diffusion=sqrt((A*A*t**4/4+4*A*B*t**4.5/9+B*B*t**5/5)/(4*low))
+        bounds.append(strike*exp(-rate*t)*(drift+diffusion+exit_bound))
+    return min(bounds)
+
+
+def gaussian_tv_upper(price_bounds,noise_sd):
+    """Pinsker TV bound for independent Gaussian quote noise."""
+    b,s=np.broadcast_arrays(np.asarray(price_bounds,float),np.asarray(noise_sd,float))
+    if np.any(s<=0):raise ValueError("Noise standard deviations must be positive")
+    return min(1.,float(np.linalg.norm(b/s)/2))
+
+
+def two_point_risk_lower(target_gap,tv_upper):
+    """Minimax absolute-error lower bound on the two-point experiment."""
+    if not 0<=tv_upper<=1:raise ValueError("TV upper must be in [0,1]")
+    return abs(target_gap)*(1-tv_upper)/2
+
+
+def gaussian_minimax_risk_lower(target_gap,price_bounds,noise_sd):
+    """Exact two-point Gaussian risk formula with upper bounds on mean differences."""
+    b,s=np.broadcast_arrays(np.asarray(price_bounds,float),np.asarray(noise_sd,float))
+    if np.any(s<=0):raise ValueError("Noise standard deviations must be positive")
+    return float(abs(target_gap)*ndtr(-np.linalg.norm(b/s)/2))
+
+
+def drift_kernel(kappa,t):
+    """Integral_0^t (1-s/t) exp(-kappa*s) ds, stable for small kappa*t."""
+    if kappa<=0 or t<=0:raise ValueError("Positive kappa and maturity required")
+    x=kappa*t
+    if abs(x)<1e-3:
+        return t*(.5-x/6+x*x/24-x**3/120+x**4/720)
+    return t*(x+np.expm1(-x))/(x*x)
+
+
+def infer_mean_reversion(v0,t1,t2,w1,w2):
+    """Recover kappa and initial drift from exact variance-swap strikes.
+
+    Unique positive kappa when the ratio is in (t1/t2,1) and drift is nonzero.
+    """
+    if not 0<t1<t2:raise ValueError("Require 0<T1<T2")
+    if w2==v0:raise ValueError("Constant variance curve or inconsistent data")
+    ratio=(w1-v0)/(w2-v0)
+    if not t1/t2<ratio<1:raise ValueError("Ratio inconsistent with positive kappa")
+    fun=lambda k:drift_kernel(k,t1)/drift_kernel(k,t2)-ratio
+    lo=1e-10/t2
+    hi=1/t2
+    while fun(hi)<0:hi*=2
+    kappa=brentq(fun,lo,hi,xtol=1e-12)
+    a=(w2-v0)/drift_kernel(kappa,t2)
+    theta=v0+a/kappa
+    return kappa,a,theta
+
+
+def log_transform_derivatives(p,carry=0.):
+    """First four maturity derivatives of log E exp(z log(S_T/S_0)).
+
+    Polynomials in z=iu, evaluated at time zero; generated by the Riccati ODE.
+    """
+    from numpy.polynomial import Polynomial as P
+    v,k,theta,xi,rho=p
+    z=P([0.,1.])
+    A=(z*z-z)/2
+    b=-k+rho*xi*z
+    d1=A
+    d2=b*A
+    d3=b*b*A+xi*xi*A*A
+    d4=b*b*b*A+4*b*xi*xi*A*A
+    return (carry*z+v*d1,k*theta*d1+v*d2,
+            k*theta*d2+v*d3,k*theta*d3+v*d4)
+
+
+def recover_from_derivatives(derivatives,tol=1e-10):
+    """Algebraic exact-data inversion, not a noisy numerical differentiation method."""
+    from numpy.polynomial import Polynomial as P
+    d1,d2,d3,d4=derivatives
+    A=P([0.,-.5,.5])
+    v=2*d1.coef[2]
+    q2=d2//A
+    q3=d3//A
+    coeff=lambda poly,i:poly.coef[i] if i<len(poly.coef) else 0.
+    a=coeff(q2,0)
+    beta=coeff(q2,1)/v
+    xi2=2*(coeff(q3,2)/v-beta**2)
+    if v<=0 or xi2<=0:raise ValueError("Requires strictly positive initial variance and vol-of-vol")
+    if abs(a)>tol:
+        k=-coeff(q3,0)/a
+    elif abs(beta)>tol:
+        k=(a*beta-v*xi2/2-coeff(q3,1))/(v*beta)
+    else:
+        k=-coeff(d4//(A*A),0)/(3*v*xi2)
+    if k<=0:raise ValueError("Nonpositive recovered mean reversion")
+    xi=sqrt(xi2)
+    return np.array([v,k,v+a/k,xi,beta/xi])
