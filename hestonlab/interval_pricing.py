@@ -70,7 +70,7 @@ def _endpoints(x):
             float(np.nextafter(float(x.b),np.inf)))
 
 
-def interval_call(market,strike,t,p,tolerance=1e-5,dps=35):
+def interval_call(market,strike,t,p,tolerance=1e-5,dps=35,centered=False):
     """Return interval price, including all interval nodal and analytic error terms.
 
     Each Heston parameter may be a decimal point or interval [lo,hi].
@@ -110,7 +110,24 @@ def interval_call(market,strike,t,p,tolerance=1e-5,dps=35):
         powers=np.arange(2,7)/2
         s_float=float(scale.b);tol_float=float(tol.a)
         integral=iv.mpf(0);error=iv.mpf(0);u=0.;panels=0
-        left=_half_shift_integrand(iv.mpf(u),pars,T,carry,logsk)
+        if centered:
+            from decimal import Decimal,localcontext
+            from .interval_ad import half_shift_gradient
+            with localcontext() as context:
+                context.prec=2*dps
+                midpoint=[real(str((Decimal(str(x[0]))+Decimal(str(x[1])))/2))
+                          if isinstance(x,(tuple,list)) else real(x) for x in p]
+            if any(y.a<x.a or y.b>x.b for x,y in zip(pars,midpoint)):
+                raise ArithmeticError("Rounded midpoint cannot be enclosed in parameter box")
+            gradient=[iv.mpf(0) for _ in range(5)]
+            center_sum=iv.mpf(0)
+            def node(u):
+                val,grad=half_shift_gradient(u,pars,T,carry,logsk)
+                center=_half_shift_integrand(u,midpoint,T,carry,logsk)
+                return val,grad,center
+        else:
+            def node(u):return _half_shift_integrand(u,pars,T,carry,logsk)
+        left=node(iv.mpf(u))
         while u<cutoff:
             guess=float(np.sum(cf/(u*u+.25)**powers))
             step=min(1.,cutoff-u,(2880*tol_float/(2*s_float*guess*(u+2)**2))**.25)
@@ -118,20 +135,40 @@ def interval_call(market,strike,t,p,tolerance=1e-5,dps=35):
             if end<=u:raise ArithmeticError("Mesh underflow")
             l,h=iv.mpf(u),iv.mpf(end)
             width=h-l
-            mid=_half_shift_integrand((l+h)/2,pars,T,carry,logsk)
-            right=_half_shift_integrand(h,pars,T,carry,logsk)
-            integral+=width*(left+4*mid+right)/6
+            mid=node((l+h)/2)
+            right=node(h)
+            if centered:
+                integral+=width*(left[0]+4*mid[0]+right[0])/6
+                center_sum+=width*(left[2]+4*mid[2]+right[2])/6
+                for i in range(5):
+                    gradient[i]+=width*(left[1][i]+4*mid[1][i]+right[1][i])/6
+            else:
+                integral+=width*(left+4*mid+right)/6
             error+=scale*width**5*fourth(l)/2880
             left=right;u=end;panels+=1
         numerical=S*iv.exp(-q*T)-scale*integral
+        direct=numerical
+        if centered:
+            center_price=S*iv.exp(-q*T)-scale*center_sum
+            grad_price=[-scale*x for x in gradient]
+            mean_value=center_price+sum(g*(x-y) for g,x,y in zip(grad_price,pars,midpoint))
+            low=max(direct.a,mean_value.a);high=min(direct.b,mean_value.b)
+            if low>high:raise ArithmeticError("Independent interval forms do not intersect")
+            numerical=iv.mpf([low,high])
         total=error+tail
         enclosure=numerical+iv.mpf([-total.b,total.b])
         lo,hi=_endpoints(enclosure)
         nlo,nhi=_endpoints(numerical)
         if not total.b<=tol.a:raise ArithmeticError("Recomputed analytic budget exceeds requested tolerance")
-        return dict(lower=lo,upper=hi,width=hi-lo,interval_nodal_lower=nlo,
+        result=dict(lower=lo,upper=hi,width=hi-lo,interval_nodal_lower=nlo,
                     interval_nodal_upper=nhi,cutoff=cutoff,panels=panels,
                     analytic_error_upper=_endpoints(total)[1],decimal_precision=dps,
                     wall_seconds=perf_counter()-start)
+        if centered:
+            dlo,dhi=_endpoints(direct+iv.mpf([-total.b,total.b]))
+            mlo,mhi=_endpoints(mean_value+iv.mpf([-total.b,total.b]))
+            result.update(direct_width=dhi-dlo,mean_value_width=mhi-mlo,
+                          quadrature_gradient_intervals=[_endpoints(x) for x in grad_price])
+        return result
     finally:
         iv.dps=old

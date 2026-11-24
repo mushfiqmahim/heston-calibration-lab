@@ -1,0 +1,296 @@
+[
+  {
+    "lower": 6.37797422472665,
+    "upper": 6.378100712842341,
+    "width": 0.00012648811569082596,
+    "interval_nodal_lower": 6.377999608645655,
+    "interval_nodal_upper": 6.378075328923336,
+    "cutoff": 128,
+    "panels": 1843,
+    "analytic_error_upper": 2.5383919004960037e-05,
+    "decimal_precision": 35,
+    "wall_seconds": 11.588301527000112,
+    "direct_width": 0.007338737634248638,
+    "mean_value_width": 0.00012648811569082596,
+    "quadrature_gradient_intervals": [
+      [
+        41.567873701019735,
+        41.6242292341692
+      ],
+      [
+        0.15228455407578192,
+        0.16374304161260939
+      ],
+      [
+        25.375499151534818,
+        25.497152704388633
+      ],
+      [
+        -1.1075872145941565,
+        -1.0603338218125617
+      ],
+      [
+        0.023685932402217943,
+        0.03121038395486639
+      ]
+    ],
+    "case": "moderate",
+    "fraction": 1e-05,
+    "success": true,
+    "improvement_factor": 58.0191869739499,
+    "sampled_price_span": 6.068745094722772e-05,
+    "all_samples_inside": true
+  },
+  {
+    "lower": 6.377607624960686,
+    "upper": 6.378467312608304,
+    "width": 0.0008596876476181237,
+    "interval_nodal_lower": 6.377633012340304,
+    "interval_nodal_upper": 6.378441925228686,
+    "cutoff": 128,
+    "panels": 1843,
+    "analytic_error_upper": 2.5387379618007374e-05,
+    "decimal_precision": 35,
+    "wall_seconds": 11.428114496000035,
+    "direct_width": 0.07293048649122813,
+    "mean_value_width": 0.0008596876476181237,
+    "quadrature_gradient_intervals": [
+      [
+        41.31460211731311,
+        41.87815809154466
+      ],
+      [
+        0.10070983129158324,
+        0.21532301731285025
+      ],
+      [
+        24.828745294545538,
+        26.0452831980582
+      ],
+      [
+        -1.3205036748677463,
+        -0.8478956436650531
+      ],
+      [
+        -0.010171215824816547,
+        0.06507887695865673
+      ]
+    ],
+    "case": "moderate",
+    "fraction": 0.0001,
+    "success": true,
+    "improvement_factor": 84.83370290743565,
+    "sampled_price_span": 0.0005324994889974732,
+    "all_samples_inside": true
+  },
+  {
+    "lower": 6.371353531090037,
+    "upper": 6.3847214064789535,
+    "width": 0.013367875388916595,
+    "interval_nodal_lower": 6.371378954180801,
+    "interval_nodal_upper": 6.384695983388189,
+    "cutoff": 128,
+    "panels": 1843,
+    "analytic_error_upper": 2.542309076444372e-05,
+    "decimal_precision": 35,
+    "wall_seconds": 11.222388636000233,
+    "direct_width": 0.7297774296179034,
+    "mean_value_width": 0.013367875388916595,
+    "quadrature_gradient_intervals": [
+      [
+        38.811121282542246,
+        44.44735616366329
+      ],
+      [
+        -0.4180698943534971,
+        0.73660036607395
+      ],
+      [
+        19.39697999247558,
+        31.589080916492676
+      ],
+      [
+        -3.477392790971194,
+        1.274514209064573
+      ],
+      [
+        -0.35087739543814794,
+        0.40482895882584474
+      ]
+    ],
+    "case": "moderate",
+    "fraction": 0.001,
+    "success": true,
+    "improvement_factor": 54.59187854361414,
+    "sampled_price_span": 0.005159755810737465,
+    "all_samples_inside": true
+  },
+  {
+    "lower": 6.282155405381234,
+    "upper": 6.473919532187756,
+    "width": 0.19176412680652177,
+    "interval_nodal_lower": 6.282181013992953,
+    "interval_nodal_upper": 6.473893923576036,
+    "cutoff": 128,
+    "panels": 1843,
+    "analytic_error_upper": 2.5608611719110766e-05,
+    "decimal_precision": 35,
+    "wall_seconds": 11.836729092999576,
+    "direct_width": 3.721357491999677,
+    "mean_value_width": 0.19176412680652177,
+    "quadrature_gradient_intervals": [
+      [
+        28.14099930302768,
+        56.56224285197468
+      ],
+      [
+        -2.854608434632924,
+        3.230239478265391
+      ],
+      [
+        -5.196653878251517,
+        57.72958850025507
+      ],
+      [
+        -13.946714737889074,
+        11.243921800168357
+      ],
+      [
+        -1.978186508670184,
+        1.9770686939221451
+      ]
+    ],
+    "case": "moderate",
+    "fraction": 0.005,
+    "success": true,
+    "improvement_factor": 19.405910552573257,
+    "sampled_price_span": 0.02643083324617379,
+    "all_samples_inside": true
+  },
+  {
+    "lower": 6.001884589691476,
+    "upper": 6.754190347877514,
+    "width": 0.7523057581860382,
+    "interval_nodal_lower": 6.001910504718957,
+    "interval_nodal_upper": 6.754164432850033,
+    "cutoff": 128,
+    "panels": 1843,
+    "analytic_error_upper": 2.5915027480568072e-05,
+    "decimal_precision": 35,
+    "wall_seconds": 11.767008583999996,
+    "direct_width": 7.70414053822129,
+    "mean_value_width": 0.7523057581860382,
+    "quadrature_gradient_intervals": [
+      [
+        15.018617404252623,
+        73.49051365268386
+      ],
+      [
+        -6.337586192317783,
+        6.861307650083118
+      ],
+      [
+        -38.382817515381355,
+        94.49783460548068
+      ],
+      [
+        -29.61713545748053,
+        25.92648494337591
+      ],
+      [
+        -4.458242883292202,
+        4.252809947739484
+      ]
+    ],
+    "case": "moderate",
+    "fraction": 0.01,
+    "success": true,
+    "improvement_factor": 10.240703935056322,
+    "sampled_price_span": 0.05238308331019681,
+    "all_samples_inside": true
+  },
+  {
+    "lower": 25.793190271082963,
+    "upper": 25.79736615252426,
+    "width": 0.004175881441295104,
+    "interval_nodal_lower": 25.79321679033425,
+    "interval_nodal_upper": 25.797339633272973,
+    "cutoff": 256,
+    "panels": 3465,
+    "analytic_error_upper": 2.6519251287263575e-05,
+    "decimal_precision": 35,
+    "wall_seconds": 21.082799079000324,
+    "direct_width": 0.2016797829410386,
+    "mean_value_width": 0.004175881441295104,
+    "quadrature_gradient_intervals": [
+      [
+        3.4417921819022483,
+        7.583929845489689
+      ],
+      [
+        -0.36926825699213983,
+        0.29342776288356065
+      ],
+      [
+        -0.9584297924066877,
+        1.406502233401809
+      ],
+      [
+        -0.4019390482641566,
+        1.2339517739041208
+      ],
+      [
+        -0.8539309445664119,
+        0.40353395897342303
+      ]
+    ],
+    "case": "high_vol",
+    "fraction": 0.001,
+    "success": true,
+    "improvement_factor": 48.296338336293815,
+    "sampled_price_span": 0.0011016225623308173,
+    "all_samples_inside": true
+  },
+  {
+    "lower": 6.183307196146524,
+    "upper": 6.203158478148452,
+    "width": 0.01985128200192765,
+    "interval_nodal_lower": 6.183331644079648,
+    "interval_nodal_upper": 6.2031340302153275,
+    "cutoff": 64,
+    "panels": 986,
+    "analytic_error_upper": 2.4447933124023927e-05,
+    "decimal_precision": 35,
+    "wall_seconds": 6.217775442999937,
+    "direct_width": 1.0046751647265104,
+    "mean_value_width": 0.01985128200192765,
+    "quadrature_gradient_intervals": [
+      [
+        30.086905161559734,
+        34.80078146338136
+      ],
+      [
+        -0.47709832653354073,
+        0.9501982239815561
+      ],
+      [
+        91.51130342314329,
+        113.98435030504004
+      ],
+      [
+        -4.135398761161621,
+        1.2917678094446943
+      ],
+      [
+        1.3896890129089043,
+        1.8846190661627151
+      ]
+    ],
+    "case": "zero_corr",
+    "fraction": 0.001,
+    "success": true,
+    "improvement_factor": 50.61008979817787,
+    "sampled_price_span": 0.009910819296965911,
+    "all_samples_inside": true
+  }
+]

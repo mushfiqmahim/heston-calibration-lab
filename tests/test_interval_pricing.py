@@ -24,5 +24,16 @@ class IntervalPricingTests(unittest.TestCase):
             ref=float(heston_calls(Market(),100.,.5,params,512,1000.))
             self.assertTrue(r["lower"]<=ref<=r["upper"])
 
+    def test_centered_enclosure(self):
+        import numpy as np
+        p=np.array([.04,2.,.05,.45,-.65])
+        width=abs(p)*.001
+        lo,hi=p-width,p+width
+        result=interval_call(Market(),100.,.5,list(zip(lo,hi)),tolerance=1e-3,dps=30,centered=True)
+        self.assertLess(result["width"],result["direct_width"]/10)
+        for params in [p,lo,hi]:
+            ref=float(heston_calls(Market(),100.,.5,params,512,1000.))
+            self.assertTrue(result["lower"]<=ref<=result["upper"])
+
 
 if __name__=="__main__":unittest.main()

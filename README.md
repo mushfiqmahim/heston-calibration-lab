@@ -20,6 +20,13 @@ at under 0.0023 index-point width. The arithmetic backend remains
 experimental, and direct parameter-box intervals are too wide for
 practical global confidence regions without further refinement.
 
+The centered interval extension computes five simultaneous interval
+gradients and intersects the mean-value and direct quadrature enclosures.
+Across seven supported synthetic boxes, widths decrease by 10.24–84.83×
+and all 560 sampled prices remain enclosed. Run
+`python -m research.centered_interval_check` to reproduce this experiment.
+These are local price enclosures, not a completed global confidence set.
+
 ## Coverage-aware calibration uncertainty
 
 [Confidence-set note](research/CONFIDENCE.md) separates confidence regions
@@ -77,6 +84,13 @@ selection in target RMSE. Both the success and negative transfer
 are reported.
 
 [Working manuscript plan](research/PAPER_PLAN.md)
+
+[Research manuscript draft](research/MANUSCRIPT.md) consolidates the
+mathematical results, proofs, statistical assumptions and empirical
+limitations. The [prior-art assessment](research/LITERATURE_REVIEW.md)
+identifies the closest established results and unresolved priority
+questions. The [multi-year empirical protocol](research/EMPIRICAL_PROTOCOL.md)
+specifies the next study before licensed data are acquired.
 
 ## Mathematical results: exact identification versus noisy inference
 

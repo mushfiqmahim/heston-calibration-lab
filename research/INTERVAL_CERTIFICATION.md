@@ -89,3 +89,39 @@ width relative to the sampled spans exposes interval dependency.
 Adaptive subdivision and centered derivative enclosures are
 the next necessary improvements. No globally tight five-dimensional
 confidence interval has been produced.
+
+## Centered five-parameter enclosure
+
+For a supported convex box B and midpoint m, let Q(p) be the finite
+Simpson price on a single mesh selected for the whole box. Forward-mode
+interval differentiation propagates all five partial derivatives through
+the explicit complex transform, using the same verified log and square-root
+branches. If G_i encloses partial_i Q on B, the fundamental theorem of
+calculus along the segment from m to p yields
+
+    Q(B) subset Q(m) + sum_i G_i * (B_i-m_i).
+
+Intersect this enclosure with the direct interval evaluation of Q(B),
+then add the symmetric uniform quadrature and tail error. No derivative
+bound on the integration remainder is assumed. The algorithm checks
+branch conditions and fails closed if they cannot be certified. This is
+conditional on the same interval-backend assumptions described above.
+
+At requested tolerance 1e-4, the seven experiments in
+`results/centered_interval_check.json` give:
+
+| Case | Relative half-width | Direct width | Centered width | Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| Moderate | 0.00001 | 0.007339 | 0.0001265 | 58.02 |
+| Moderate | 0.0001 | 0.072930 | 0.0008597 | 84.83 |
+| Moderate | 0.001 | 0.729777 | 0.0133679 | 54.59 |
+| Moderate | 0.005 | 3.721357 | 0.191764 | 19.41 |
+| Moderate | 0.01 | 7.704141 | 0.752306 | 10.24 |
+| High volatility | 0.001 | 0.201680 | 0.0041759 | 48.30 |
+| Zero correlation | 0.001 | 1.004675 | 0.0198513 | 50.61 |
+
+Each case also contains all 80 independently sampled point prices.
+The tests are sanity checks, not evidence of formal interval-backend
+correctness. The new method improves local dependency inflation; broad
+boxes may still require adaptive subdivision, and unresolved cells must
+be retained in every outer confidence projection.
