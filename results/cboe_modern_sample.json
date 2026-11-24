@@ -1,0 +1,278 @@
+{
+  "source": {
+    "quote_date": "2023-08-25",
+    "raw_rows": 32672,
+    "archive_member": "UnderlyingOptionsEODCalcs_2023-08-25_cgi_or_historical.csv",
+    "root": "SPX",
+    "snapshot": "15:45 ET",
+    "filtered_input_rows": 2555,
+    "rejected": {
+      "other_underlying_or_root": 26612,
+      "maturity": 2472,
+      "moneyness": 974,
+      "invalid_quote": 58,
+      "wide_quote": 1
+    },
+    "archive_sha256": "981be1aafe6970e798d5be42f049e6c5b6e507f01cb1509ab513e9bc2e08da24",
+    "sample_scope": "Cboe demonstration sample, possibly incomplete"
+  },
+  "analysis": {
+    "usable_quotes": 1228,
+    "maturities": 12,
+    "training_quotes": 920,
+    "holdout_quotes": 308,
+    "parity_diagnostics": [
+      {
+        "maturity": 0.30684931506849317,
+        "pairs": 168,
+        "forward": 4472.081494456144,
+        "discount": 0.9827789754586658,
+        "parity_mid_rmse": 0.11725490837402396
+      },
+      {
+        "maturity": 0.40273972602739727,
+        "pairs": 140,
+        "forward": 4495.875976000344,
+        "discount": 0.9769026085318514,
+        "parity_mid_rmse": 0.10474641944786539
+      },
+      {
+        "maturity": 0.4794520547945205,
+        "pairs": 128,
+        "forward": 4511.407587208309,
+        "discount": 0.9724590464919952,
+        "parity_mid_rmse": 0.14235024048334588
+      },
+      {
+        "maturity": 0.5561643835616439,
+        "pairs": 62,
+        "forward": 4524.766278822082,
+        "discount": 0.9685504886881307,
+        "parity_mid_rmse": 0.1895586719830886
+      },
+      {
+        "maturity": 0.6520547945205479,
+        "pairs": 59,
+        "forward": 4545.542536373867,
+        "discount": 0.9631921097883653,
+        "parity_mid_rmse": 0.23052620238309252
+      },
+      {
+        "maturity": 0.7287671232876712,
+        "pairs": 59,
+        "forward": 4559.758018544202,
+        "discount": 0.9590242695700861,
+        "parity_mid_rmse": 0.2376243211985182
+      },
+      {
+        "maturity": 0.8246575342465754,
+        "pairs": 67,
+        "forward": 4577.9456453941175,
+        "discount": 0.9541395469582844,
+        "parity_mid_rmse": 0.29027705845232
+      },
+      {
+        "maturity": 0.9013698630136986,
+        "pairs": 71,
+        "forward": 4593.41438369339,
+        "discount": 0.9501858818731552,
+        "parity_mid_rmse": 0.2588788888678774
+      },
+      {
+        "maturity": 0.9780821917808219,
+        "pairs": 71,
+        "forward": 4607.49818867936,
+        "discount": 0.9463089886289041,
+        "parity_mid_rmse": 0.3299988882406561
+      },
+      {
+        "maturity": 1.073972602739726,
+        "pairs": 67,
+        "forward": 4623.6979496740805,
+        "discount": 0.9413237596763113,
+        "parity_mid_rmse": 0.3198196679328258
+      },
+      {
+        "maturity": 1.3232876712328767,
+        "pairs": 31,
+        "forward": 4666.6154356070365,
+        "discount": 0.9298786130409801,
+        "parity_mid_rmse": 0.5705101130290262
+      },
+      {
+        "maturity": 1.821917808219178,
+        "pairs": 36,
+        "forward": 4744.184567619102,
+        "discount": 0.9169984512791929,
+        "parity_mid_rmse": 3.431156643969756
+      }
+    ],
+    "models": {
+      "short": {
+        "parameters": [
+          0.02129570652710429,
+          4.514376512553676,
+          0.040052742613751594,
+          1.1999999999999997,
+          -0.7113245369995385
+        ],
+        "optimizer_success": true,
+        "variance_swap_1y": 0.03594328510265257,
+        "train": {
+          "quotes": 430,
+          "index_point_rmse": 1.3647226863671709,
+          "index_point_mae": 1.0779000468147522,
+          "normalized_rmse": 0.0003106777888141159,
+          "within_observed_halfspread": 0.18372093023255814
+        },
+        "common_holdout": {
+          "quotes": 308,
+          "index_point_rmse": 5.256533423445091,
+          "index_point_mae": 3.4719596969696265,
+          "normalized_rmse": 0.0012069017160993428,
+          "within_observed_halfspread": 0.12337662337662338
+        },
+        "common_long_holdout": {
+          "quotes": 163,
+          "index_point_rmse": 7.112167967846674,
+          "index_point_mae": 5.612234883950216,
+          "normalized_rmse": 0.0016334023095436864,
+          "within_observed_halfspread": 0.04294478527607362
+        },
+        "max_index_point_refinement_disagreement": 5.343166133318164e-07,
+        "at_parameter_boundary": true
+      },
+      "full": {
+        "parameters": [
+          0.020919554971421592,
+          2.142985116837028,
+          0.05249286823860726,
+          0.913953582308177,
+          -0.7343791076227327
+        ],
+        "optimizer_success": true,
+        "variance_swap_1y": 0.039487816420944406,
+        "train": {
+          "quotes": 920,
+          "index_point_rmse": 2.0477399338391558,
+          "index_point_mae": 1.5940256703387283,
+          "normalized_rmse": 0.0004682962966635953,
+          "within_observed_halfspread": 0.17282608695652174
+        },
+        "common_holdout": {
+          "quotes": 308,
+          "index_point_rmse": 2.050530076493006,
+          "index_point_mae": 1.5796679501100617,
+          "normalized_rmse": 0.0004689710396430398,
+          "within_observed_halfspread": 0.1525974025974026
+        },
+        "common_long_holdout": {
+          "quotes": 163,
+          "index_point_rmse": 2.094213790937192,
+          "index_point_mae": 1.4839097965994639,
+          "normalized_rmse": 0.0004806923226877769,
+          "within_observed_halfspread": 0.19631901840490798
+        },
+        "max_index_point_refinement_disagreement": 1.8625602609825307e-06,
+        "at_parameter_boundary": false
+      },
+      "bs_constant": {
+        "volatility": 0.157291325986488,
+        "train": {
+          "quotes": 920,
+          "index_point_rmse": 34.867941917006036,
+          "index_point_mae": 30.138560823049716,
+          "normalized_rmse": 0.007985887302751321,
+          "within_observed_halfspread": 0.005434782608695652
+        },
+        "common_holdout": {
+          "quotes": 308,
+          "index_point_rmse": 34.8849376911797,
+          "index_point_mae": 30.10220821107846,
+          "normalized_rmse": 0.007989897086693629,
+          "within_observed_halfspread": 0.00974025974025974
+        },
+        "common_long_holdout": {
+          "quotes": 163,
+          "index_point_rmse": 42.85956558830099,
+          "index_point_mae": 38.538879650663425,
+          "normalized_rmse": 0.009830322227546928,
+          "within_observed_halfspread": 0.012269938650306749
+        }
+      },
+      "bs_term_structure": {
+        "volatilities": [
+          {
+            "maturity": 0.30684931506849317,
+            "volatility": 0.14404892625341417
+          },
+          {
+            "maturity": 0.40273972602739727,
+            "volatility": 0.14487984117986805
+          },
+          {
+            "maturity": 0.4794520547945205,
+            "volatility": 0.15741953863356234
+          },
+          {
+            "maturity": 0.5561643835616439,
+            "volatility": 0.15897240218297387
+          },
+          {
+            "maturity": 0.6520547945205479,
+            "volatility": 0.1671521922650549
+          },
+          {
+            "maturity": 0.7287671232876712,
+            "volatility": 0.16807971084464907
+          },
+          {
+            "maturity": 0.8246575342465754,
+            "volatility": 0.16479331334946484
+          },
+          {
+            "maturity": 0.9013698630136986,
+            "volatility": 0.1598390525101112
+          },
+          {
+            "maturity": 0.9780821917808219,
+            "volatility": 0.16545556286241622
+          },
+          {
+            "maturity": 1.073972602739726,
+            "volatility": 0.16936670337905238
+          },
+          {
+            "maturity": 1.3232876712328767,
+            "volatility": 0.17802097781693435
+          },
+          {
+            "maturity": 1.821917808219178,
+            "volatility": 0.17628237656919812
+          }
+        ],
+        "train": {
+          "quotes": 920,
+          "index_point_rmse": 33.50061953295782,
+          "index_point_mae": 29.480632224160217,
+          "normalized_rmse": 0.007670750126676342,
+          "within_observed_halfspread": 0.006521739130434782
+        },
+        "common_holdout": {
+          "quotes": 308,
+          "index_point_rmse": 33.528135004871075,
+          "index_point_mae": 29.422320089671313,
+          "normalized_rmse": 0.007677194904724663,
+          "within_observed_halfspread": 0.00974025974025974
+        },
+        "common_long_holdout": {
+          "quotes": 163,
+          "index_point_rmse": 40.86834986297821,
+          "index_point_mae": 37.52773426480968,
+          "normalized_rmse": 0.009371640801361547,
+          "within_observed_halfspread": 0.006134969325153374
+        }
+      }
+    }
+  }
+}

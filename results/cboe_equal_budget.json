@@ -1,0 +1,146 @@
+[
+  {
+    "source": "2016-01-04",
+    "budget": 55,
+    "holdout": 70,
+    "trials": [
+      {
+        "method": "short",
+        "quotes": 55,
+        "maturities": 2,
+        "heldout_index_rmse": 5.239085913259077,
+        "long_holdout_index_rmse": 6.019408017769126,
+        "fitted_variance_swap_1y": 0.05002942124845548,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 55,
+        "maturities": 7,
+        "heldout_index_rmse": 1.1178255963219723,
+        "long_holdout_index_rmse": 1.2320036969004142,
+        "fitted_variance_swap_1y": 0.05054376883540651,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 55,
+        "maturities": 7,
+        "heldout_index_rmse": 1.1604645828803601,
+        "long_holdout_index_rmse": 1.280049549103496,
+        "fitted_variance_swap_1y": 0.0504852168890591,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 55,
+        "maturities": 7,
+        "heldout_index_rmse": 1.1651444382706981,
+        "long_holdout_index_rmse": 1.2921898410442363,
+        "fitted_variance_swap_1y": 0.050600808874570184,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 55,
+        "maturities": 7,
+        "heldout_index_rmse": 1.1875296094297367,
+        "long_holdout_index_rmse": 1.3175679809883876,
+        "fitted_variance_swap_1y": 0.05067610010376954,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 55,
+        "maturities": 7,
+        "heldout_index_rmse": 1.1394992627108649,
+        "long_holdout_index_rmse": 1.2608047044796338,
+        "fitted_variance_swap_1y": 0.0506391462842494,
+        "success": true,
+        "at_parameter_boundary": false
+      }
+    ],
+    "spread_mean_holdout_rmse": 1.1540926979227266,
+    "spread_range_holdout_rmse": [
+      1.1178255963219723,
+      1.1875296094297367
+    ]
+  },
+  {
+    "source": "2023-08-25",
+    "budget": 430,
+    "holdout": 308,
+    "trials": [
+      {
+        "method": "short",
+        "quotes": 430,
+        "maturities": 3,
+        "heldout_index_rmse": 5.256533423445091,
+        "long_holdout_index_rmse": 7.112167967846674,
+        "fitted_variance_swap_1y": 0.03594328510265257,
+        "success": true,
+        "at_parameter_boundary": true
+      },
+      {
+        "method": "spread",
+        "quotes": 430,
+        "maturities": 12,
+        "heldout_index_rmse": 2.009320923513974,
+        "long_holdout_index_rmse": 2.021064837060019,
+        "fitted_variance_swap_1y": 0.03947275812410298,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 430,
+        "maturities": 12,
+        "heldout_index_rmse": 2.0852743362916537,
+        "long_holdout_index_rmse": 2.1370924083131175,
+        "fitted_variance_swap_1y": 0.039462896298318874,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 430,
+        "maturities": 12,
+        "heldout_index_rmse": 2.0252765136441697,
+        "long_holdout_index_rmse": 2.05059757488989,
+        "fitted_variance_swap_1y": 0.03947871336111428,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 430,
+        "maturities": 12,
+        "heldout_index_rmse": 2.075865971334621,
+        "long_holdout_index_rmse": 2.129184108192547,
+        "fitted_variance_swap_1y": 0.0394972344741677,
+        "success": true,
+        "at_parameter_boundary": false
+      },
+      {
+        "method": "spread",
+        "quotes": 430,
+        "maturities": 12,
+        "heldout_index_rmse": 2.091459871920549,
+        "long_holdout_index_rmse": 2.1427048034652456,
+        "fitted_variance_swap_1y": 0.03949541918799422,
+        "success": true,
+        "at_parameter_boundary": false
+      }
+    ],
+    "spread_mean_holdout_rmse": 2.0574395233409932,
+    "spread_range_holdout_rmse": [
+      2.009320923513974,
+      2.091459871920549
+    ]
+  }
+]

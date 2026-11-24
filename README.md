@@ -1,5 +1,25 @@
 # Beyond calibration: Heston pricing uncertainty
 
+## Official market-data demonstration and interval certification
+
+The [Cboe validation note](research/CBOE_VALIDATION.md) reports the
+first actual option-chain experiments on two official demonstration
+samples (January 4, 2016 and August 25, 2023). After filtering there
+were 1,516 usable European SPX contracts, including 378 held-out
+quotes. At the same quote budget, spreading training contracts
+across maturities reduced mean held-out pricing RMSE from 5.2391
+to 1.1541 index points in 2016 and from 5.2565 to 2.0574 in 2023.
+These two dates are demonstrations, not a representative market panel.
+
+The [interval certification note](research/INTERVAL_CERTIFICATION.md)
+combines interval arithmetic for the half-shift characteristic
+function with analytic tail and quadrature bounds. It also handles
+supported five-parameter boxes. Fixed-parameter test prices were
+enclosed at micro-dollar width, and four market-derived test prices
+at under 0.0023 index-point width. The arithmetic backend remains
+experimental, and direct parameter-box intervals are too wide for
+practical global confidence regions without further refinement.
+
 ## Coverage-aware calibration uncertainty
 
 [Confidence-set note](research/CONFIDENCE.md) separates confidence regions
@@ -214,6 +234,8 @@ python -m research.correlated_design
 python -m research.audit_sharp_rate
 python -m research.joint_drift_confidence
 python -m research.enclosed_fourier_check
+python -m research.interval_pricing_check
+python -m research.interval_parameter_boxes
 python -m research.confirmatory
 python -m research.plot_confirmatory
 python -m research.nonlinear_extrema
@@ -274,10 +296,8 @@ pricing bounds or confidence intervals.
 2. Expand seeds, quote noise models, initial quote coverage, and regimes.
 3. Check Monte Carlo discretization separately from sampling uncertainty.
 4. Construct nonlinear near-optimal calibration sets and extremize exotic values.
-5. Evaluate target-oriented selection on a second exotic payoff and real,
-   appropriately licensed European-style index option quotes.
-
-No empirical market-data result is claimed at this stage.
+5. Expand the two-date empirical demonstration to a representative licensed
+   European-style index option panel, and cross-check the interval backend.
 
 ## Market-data replication
 

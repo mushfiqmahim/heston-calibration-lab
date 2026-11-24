@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "lower": 4.189458825699501,
+      "upper": 4.189463811222569,
+      "width": 4.985523068157249e-06,
+      "interval_nodal_lower": 4.189461318461034,
+      "interval_nodal_upper": 4.189461318461036,
+      "cutoff": 256,
+      "panels": 6367,
+      "analytic_error_upper": 2.492761533044564e-06,
+      "decimal_precision": 35,
+      "wall_seconds": 6.7920356960000845,
+      "parameters": [
+        0.04,
+        2.0,
+        0.05,
+        0.45,
+        -0.65
+      ],
+      "strike": 100.0,
+      "maturity": 0.25,
+      "refined_price": 4.189461327161531,
+      "reference_inside": true
+    },
+    {
+      "lower": 25.551264728523638,
+      "upper": 25.55127247366666,
+      "width": 7.745143022930279e-06,
+      "interval_nodal_lower": 25.551268601095146,
+      "interval_nodal_upper": 25.551268601095153,
+      "cutoff": 256,
+      "panels": 6159,
+      "analytic_error_upper": 3.872571508085401e-06,
+      "decimal_precision": 35,
+      "wall_seconds": 6.704112033999991,
+      "parameters": [
+        0.06,
+        0.4,
+        0.025,
+        0.6,
+        -0.8
+      ],
+      "strike": 75.0,
+      "maturity": 0.25,
+      "refined_price": 25.551268609938234,
+      "reference_inside": true
+    },
+    {
+      "lower": 0.044860514022621416,
+      "upper": 0.04486563331522189,
+      "width": 5.119292600476444e-06,
+      "interval_nodal_lower": 0.04486307366892165,
+      "interval_nodal_upper": 0.044863073668921664,
+      "cutoff": 256,
+      "panels": 6414,
+      "analytic_error_upper": 2.5596463002313466e-06,
+      "decimal_precision": 35,
+      "wall_seconds": 7.083736402999875,
+      "parameters": [
+        0.04,
+        0.5,
+        0.1,
+        0.15,
+        -0.65
+      ],
+      "strike": 105.0,
+      "maturity": 0.02,
+      "refined_price": 0.04486308236568526,
+      "reference_inside": true
+    },
+    {
+      "lower": 5.502768978945782,
+      "upper": 5.502773856700822,
+      "width": 4.8777550398781955e-06,
+      "interval_nodal_lower": 5.502771417823301,
+      "interval_nodal_upper": 5.502771417823303,
+      "cutoff": 64,
+      "panels": 1748,
+      "analytic_error_upper": 2.438877519276743e-06,
+      "decimal_precision": 35,
+      "wall_seconds": 1.637728763000041,
+      "parameters": [
+        0.04,
+        2.0,
+        0.04,
+        0.45,
+        0.0
+      ],
+      "strike": 120.0,
+      "maturity": 2.0,
+      "refined_price": 5.502771426551053,
+      "reference_inside": true
+    }
+  ],
+  "higher_precision_repeat": {
+    "lower": 4.189458825699501,
+    "upper": 4.189463811222569,
+    "width": 4.985523068157249e-06,
+    "interval_nodal_lower": 4.189461318461034,
+    "interval_nodal_upper": 4.189461318461036,
+    "cutoff": 256,
+    "panels": 6367,
+    "analytic_error_upper": 2.492761533044564e-06,
+    "decimal_precision": 50,
+    "wall_seconds": 7.7677665940000225
+  }
+}

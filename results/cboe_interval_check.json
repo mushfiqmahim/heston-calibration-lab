@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2016-01-04",
+    "checks": 2,
+    "metrics": [
+      {
+        "width_index_points": 0.0022549897867224556,
+        "analytic_error_upper_index_points": 0.0011274948933455331,
+        "reference_inside": true,
+        "panels": 3578
+      },
+      {
+        "width_index_points": 0.0009595172801373658,
+        "analytic_error_upper_index_points": 0.00047975864003612896,
+        "reference_inside": true,
+        "panels": 1846
+      }
+    ]
+  },
+  {
+    "date": "2023-08-25",
+    "checks": 2,
+    "metrics": [
+      {
+        "width_index_points": 0.002209231425345974,
+        "analytic_error_upper_index_points": 0.0011046157126540842,
+        "reference_inside": true,
+        "panels": 7054
+      },
+      {
+        "width_index_points": 0.0021676983604345637,
+        "analytic_error_upper_index_points": 0.0010838491801744199,
+        "reference_inside": true,
+        "panels": 1849
+      }
+    ]
+  }
+]

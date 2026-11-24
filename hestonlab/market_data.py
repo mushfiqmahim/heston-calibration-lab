@@ -19,7 +19,7 @@ def normalize_quotes(rows):
         key=(k,side)
         if key in expiries[t]:
             raise ValueError("duplicate maturity/strike/type; use one synchronous snapshot")
-        expiries[t][key]=((bid+ask)/2,max((ask-bid)/2,.01))
+        expiries[t][key]=((bid+ask)/2,max((ask-bid)/2,.01),(ask-bid)/2)
     records=[]
     parity=[]
     for t,chain in sorted(expiries.items()):
@@ -44,12 +44,13 @@ def normalize_quotes(rows):
             ratio=strike/forward
             if not .7<=ratio<=1.3:continue
             side="P" if strike<forward else "C"
-            mid,width=chain[(strike,side)]
+            mid,width,halfspread=chain[(strike,side)]
             call=mid+(discount*(forward-strike) if side=="P" else 0.)
             cp=call/(discount*forward)
             if not max(1-ratio,0)<cp<1:continue
             records.append(dict(maturity=t,strike=strike,ratio=ratio,
                                 normalized_call=cp,weight_scale=max(width/(discount*forward),1e-6),
+                                normalized_halfspread=halfspread/(discount*forward),
                                 forward=forward,discount=discount,quote_side=side,
                                 split="holdout" if strike in held else "train"))
     return records,parity

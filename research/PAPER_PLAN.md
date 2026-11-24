@@ -63,5 +63,6 @@ market-data validation and independent proof review remain open.
   solver tolerance and the objective is restricted to a finite
   hypothesis library. Continuous-model failures are substantive
   negative evidence, not excluded observations.
-* Real market data has not been analyzed; do not claim empirical
-  trading or market pricing performance.
+* Two official historical data demonstration snapshots have been analyzed.
+  Obtain licensed representative data and publication permissions before
+  treating them as a broad empirical validation; do not claim trading performance.

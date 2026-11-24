@@ -1,5 +1,9 @@
 # Analytic Fourier truncation and discretization error budgets
 
+See [INTERVAL_CERTIFICATION.md](INTERVAL_CERTIFICATION.md) for the
+subsequent interval implementation that also encloses floating-point
+nodal evaluations, conditional on the arithmetic backend.
+
 The mathematical error bound below is for exact nodal values and exact
 arithmetic. Verified floating-point enclosures of those nodal values
 are still needed for a fully certified implementation.

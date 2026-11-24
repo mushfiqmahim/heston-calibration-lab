@@ -48,5 +48,6 @@ Potential data sources:
 * An authorized institutional OptionMetrics subscription if available.
 
 Verify license, timestamp convention and European exercise style before
-using any dataset. No external market quotes are included or claimed as
-analyzed in the current repository.
+using any dataset. No raw external market quotes are included in the
+repository. See [Cboe validation](CBOE_VALIDATION.md) for the two-date
+demonstration using publicly downloadable official samples.
