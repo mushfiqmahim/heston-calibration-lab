@@ -1,5 +1,7 @@
 # Beyond calibration: Heston pricing uncertainty
 
+The [2022 SPX pilot](research/SPX_2022_RESULTS.md) applies a development-locked, equal-count comparison to the HistoricalData.net sample. On 84 September–December sessions, the mean daily SPX AM holdout midpoint RMSE was 8.07 index points for short-only calibration and 2.07 with training spread across maturities. See the [protocol](research/SPX_2022_PROTOCOL.md) for shared forward inputs, market data limitations, and reproduction commands.
+
 ## Official market-data demonstration and interval certification
 
 The [Cboe validation note](research/CBOE_VALIDATION.md) reports the
