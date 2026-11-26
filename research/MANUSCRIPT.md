@@ -162,9 +162,34 @@ Two official Cboe demonstration snapshots contain 1,516 usable SPX contracts aft
 
 The equal-budget improvement is about 78% and 61% on these two dates. The 2023 full fit is inside quoted spreads for only about 15% of held-out contracts; market model misspecification is not resolved. There is no temporal forecast, trading-profit claim, or evidence of population-level improvement. The data are vendor demonstrations, not a licensed representative panel. A pre-specified multi-year protocol, including fixed time splits and date-level paired evaluation, is documented separately.
 
+## 7.1. HistoricalData.net SPX pilot and whole-expiry follow-up
+
+On 84 September–December 2022 sessions, the development-locked SPX AM
+comparison gave mean daily common-holdout midpoint RMSE of 8.07 index
+points for the short-only panel and 2.07 with training spread over
+maturities. Both panels used 48 shape quotes and shared the same
+expiry-specific parity references. The common holdout contained 19,052
+quotes. The paired five-session block interval for the 6.00-point
+improvement was [3.75, 8.38]. Mean daily inside-spread coverage was
+19.24% and 18.29%, respectively. Every scored expiry was represented
+in the spread panel. See [the pilot results](SPX_2022_RESULTS.md).
+
+We subsequently held out entire expiries on the same archive. With
+forwards estimated using other expiries only, mean daily RMSE decreased
+from 7.66 to 1.87 at a hidden interior expiry and from 19.07 to 6.42 at
+the longest eligible expiry. The paired five-session intervals for the
+reductions were [4.16, 7.34] and [7.35, 18.47], respectively. The median
+target maturities were 142 and 173 days. On the interior fold the spread
+panel interpolates while the short panel extrapolates. Both extrapolate
+at the longest eligible expiry. The dataset lacks quote-update times,
+and the carry analysis uses a fixed 3% discount convention.
+These are same-day pricing comparisons on one vendor sample.
+See [the follow-up](SPX_EXPIRY_FOLLOWUP.md) for the two carry rules,
+the complete metrics, and prior-art context in the pilot protocol.
+
 # 8. Limitations and next steps
 
-The theoretical proofs need independent expert review, including localized moment estimates and the comparison to prior uniform ATM expansion results. The interval backend needs independent validation, and the five-dimensional global confidence algorithm is incomplete. Real-market noise, covariance, liquidity, and model misspecification violate the simplest Gaussian experiment. Representative data and publication permissions must be obtained before broader empirical claims. The manuscript remains an AI-assisted research working draft; author review, reproduction and appropriate disclosure are required before submission.
+The theoretical proofs need independent expert review, including localized moment estimates and the comparison to prior uniform ATM expansion results. The [budgeted five-parameter projection](BOX_CONFIDENCE.md) covers a specified rectangular domain under the stated arithmetic and statistical assumptions. Sharper global enclosures and independent validation of the interval backend remain open. Real-market noise, covariance, liquidity, and model misspecification complicate the Gaussian experiment. Representative data and publication permissions must be obtained before broader empirical claims. The manuscript remains an AI-assisted research working draft. Author review, reproduction and appropriate disclosure are required before submission.
 
 # Selected references
 

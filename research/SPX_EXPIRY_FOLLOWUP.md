@@ -23,9 +23,10 @@ The spot-based choice keeps identities fixed across carry rules. The main
 rule shares the target expiry's ten reserved near-spot parity pairs across
 arms. The stricter rule estimates the target forward by linear interpolation
 of log forwards from adjacent eligible expiries, or extrapolation from the
-last two for the terminal target. Target quote levels enter the latter
-rule's scoring only, although reported results remain conditional on the
-same target eligibility and score-panel selection as the main rule.
+last two for the terminal target. Target-expiry quotes determine common
+eligibility and the score panel, and provide the realized labels for
+evaluation. Their prices are excluded from the stricter forward
+prediction and from both Heston fits.
 Identical fits are reused for both scoring rules. An out-of-range
 forward, optimizer failure, nonfinite price, or coarse-versus-refined
 discrepancy above 0.05 index points prevents a paired score.
