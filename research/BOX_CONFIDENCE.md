@@ -56,6 +56,9 @@ computational slack from unresolved boxes, so their difference
 is specific to this run and the chosen subdivision budget.
 See [machine-readable results](../results/box_confidence_demo.json).
 
+The [paired sweep](BOX_CONFIDENCE_SWEEP.md) repeats the comparison over six
+settings and three fixed-tree budgets, including all ties and reversals.
+
 ```sh
 OPENBLAS_NUM_THREADS=1 python -m research.box_confidence_demo /tmp/spx_box_confidence.json
 ```
