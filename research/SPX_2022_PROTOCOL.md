@@ -1,0 +1,28 @@
+# SPX Heston pilot protocol
+
+Source: [HistoricalData.net's free July–December 2022 options sample](https://historicaldata.net/samples.html). Validate the archive against SHA-256 `8517b069f4d41e44f950dc79a3cdab694359b0fae91664190011e39dd8e48b76` and verify each analyzed member's hash, bytes and record count against the manifest. Development covers the first 43 sessions (July–August). Test covers the remaining 84 (September–December). Only aggregate diagnostics are written. No individual quotes are published.
+
+## Eligibility, carry and splitting
+
+* Primary series is European SPX AM. Run European SPXW PM independently as a sensitivity. Require a unique finite positive SPX AM vendor close and use it to center reference-strike selection in both series. Record dates on which the vendor roots disagree. The nominal valuation clock is the index close at 16:00 New York time or 13:00 on November 25. The settlement clock is 09:30 for AM, 16:00 for PM, or 13:00 for PM on that half day. Convert elapsed UTC seconds to ACT/365 years. These clocks determine model time. Individual quote-update times are unavailable. AM settlement is represented by a nominal opening clock. [Cboe contract specifications](https://www.cboe.com/tradable-products/sp-500/spx-options/spx-specifications) and [2022 Thanksgiving schedule](https://cdn.cboe.com/resources/schedule_update/2022/Cboe-Holiday-Reminder-Modified-Trading-Hours-on-Thursday-November-24-2022-and-Friday-November-25-2022.pdf).
+* Keep finite positive strikes and `0 < bid ≤ ask`, valid sides, strict future expiries and calendar-day tenor 21–550. Discard all copies of a duplicated expiry/strike/side key. Use strikes with both sides available. At each expiry reserve ten strikes nearest the common spot within 3%, breaking ties by lower strike. Require all ten pairs. Remove both sides of every reference strike from calibration and scoring.
+* Fix continuous discounting at an illustrative 3% for all dates and expiries. For each reference strike use the bid/ask parity interval `[K + (call_bid − put_ask)/D, K + (call_ask − put_bid)/D]`. Use the intersection midpoint when feasible and the median of the individual interval midpoints otherwise. Record fallback frequency and require `0.85 ≤ forward/spot ≤ 1.15`. Both arms receive identical reference inputs, including the long-expiry forwards used for scoring and moneyness normalization. The short-only restriction applies to Heston shape quotes. The parity rule provides an empirical forward proxy when spreads or quote timing make parity incompatible.
+* Keep one OTM quote per nonreference paired strike with `0.85 ≤ strike/forward ≤ 1.15` and full spread at most 50% of midpoint. Within expiry order strikes ascending and put the third of every four in the common holdout. All other strikes are training candidates. Rows are ordered by expiry and strike. Select 48 ordinal bin midpoints from each arm's candidate list. Short-only draws from model maturities at most 90 days. Spread draws from the full eligible range. Require two selected short expiries and at least one selected spread expiry above 90 days. Training distribution changes jointly across expiries and sampled strikes under this deterministic design.
+
+## Fit, scoring and uncertainty
+
+Both arms use the same forward-normalized Heston pricer, parameter bounds, three starts and maximum 180 optimizer function evaluations per start, as defined by `hestonlab.calibration.fit`. Weight residuals by inverse quote half-spread, floored at 0.10 index points. Fit with 320 nodes and cutoff 360. Score with 640 nodes and cutoff 720, rejecting a date pair if either best fit reports failure, either price vector is nonfinite, or either maximum holdout refinement discrepancy exceeds 0.05 index points. Parameter-bound hits are flagged and eligible. Insufficient pools, carry or missing inputs are reported as coverage failures. Successful-pair estimates concern covered dates only.
+
+Score in index points on the same OTM holdout across arms. Primary outcome is the mean across successful dates of short RMSE minus spread RMSE. Secondary outcomes include the analogous difference in RMSE of distance to the bid/ask interval, and the mean fraction of scores inside the interval per date. Use a circular paired trading-date block bootstrap with 5,000 replicates and block length five (three and ten as sensitivity), sampling all intended dates including failure slots and excluding failed pairs from each resampled mean. These are descriptive uncertainty intervals for one half-year sample. Report dates, counts and date-average scores by each arm's same-expiry, unseen inside its training maturity range, and outside its training range groups. The groups differ by arm and their metrics are descriptive. This is same-day contract pricing evaluated on later dates.
+
+The contribution under test is this locked matched-count comparison. Single-expiry confounding, a flat Heston calibration valley, and same-day maturity holdouts have precedents in [§3.1 of How Does the Volatility of Volatility Depend on Volatility?](https://www.mdpi.com/2227-9091/8/2/59), [Cui, del Baño Rollin and Germano](https://arxiv.org/abs/1511.08718), and [§5 of A Generalized Weighted Monte Carlo Calibration Method for Derivative Pricing](https://www.mdpi.com/2227-7390/9/7/739).
+
+## Reproduction
+
+From the repository root, place the archive outside the repository and run:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m research.spx_2022 /tmp/options_sample_2022H2.zip development --output /tmp/spx-development.json --workers 7
+OPENBLAS_NUM_THREADS=1 python -m research.spx_2022 /tmp/options_sample_2022H2.zip test --output /tmp/spx-test.json --workers 7
+OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests
+```
