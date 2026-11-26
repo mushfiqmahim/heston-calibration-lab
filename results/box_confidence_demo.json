@@ -1,0 +1,97 @@
+{
+  "box": [
+    [
+      0.0394,
+      0.0406
+    ],
+    [
+      1.996,
+      2.004
+    ],
+    [
+      0.0494,
+      0.0506
+    ],
+    [
+      0.449,
+      0.451
+    ],
+    [
+      -0.652,
+      -0.648
+    ]
+  ],
+  "truth": [
+    0.03955,
+    2.0,
+    0.04955,
+    0.45,
+    -0.65
+  ],
+  "target": 0.04522667641618306,
+  "box_budget_per_panel": 9,
+  "noise_standardized": [
+    0.15,
+    -0.3
+  ],
+  "panels": {
+    "short": {
+      "initial": [
+        0.04507073000248919,
+        0.04628260989692516
+      ],
+      "projection": [
+        0.04507073000248919,
+        0.046023566490740665
+      ],
+      "evaluated": 9,
+      "rejected": 1,
+      "unresolved": 8,
+      "pricing_failures": 0,
+      "contains_truth": true,
+      "quotes": [
+        {
+          "strike": 1.0,
+          "maturity": 0.4,
+          "observed": 0.04923655566532829,
+          "sigma": 0.00003
+        },
+        {
+          "strike": 0.98,
+          "maturity": 0.45,
+          "observed": 0.06370449426730367,
+          "sigma": 0.00003
+        }
+      ]
+    },
+    "spread": {
+      "initial": [
+        0.04507073000248919,
+        0.04628260989692516
+      ],
+      "projection": [
+        0.04507073000248919,
+        0.04594165330310965
+      ],
+      "evaluated": 9,
+      "rejected": 3,
+      "unresolved": 4,
+      "pricing_failures": 0,
+      "contains_truth": true,
+      "quotes": [
+        {
+          "strike": 1.0,
+          "maturity": 0.4,
+          "observed": 0.04923655566532829,
+          "sigma": 0.00003
+        },
+        {
+          "strike": 0.98,
+          "maturity": 1.5,
+          "observed": 0.10808551054619846,
+          "sigma": 0.00003
+        }
+      ]
+    }
+  }
+}

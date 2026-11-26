@@ -35,6 +35,27 @@ noise offsets. It illustrates a finite-budget projection over one
 local five-dimensional domain. It does not measure repeated-sample
 coverage or produce a confidence interval for the SPX archive.
 
+Both panels share the 0.4-year at-the-money call. The second call,
+with strike-to-spot ratio 0.98, expires at 0.45 years in the short
+panel and 1.5 years in the spread panel. Separate point interval
+pricing checks give an upper residual sum of squares below 0.47
+at the synthetic generating parameter in both panels. This supplies
+a feasible point under the same interval-backend assumptions.
+The command accepts `--boxes` to set the per-panel box budget.
+
+| Nine evaluated boxes per panel | One-year variance outer interval | Rejected boxes | Unresolved boxes |
+|---|---|---:|---:|
+| Short panel | [0.04507073, 0.04602357] | 1 | 8 |
+| Maturity-spread panel | [0.04507073, 0.04594165] | 3 | 4 |
+
+The initial domain projected to [0.04507073, 0.04628261]. The
+spread panel's reported outer interval was 8.6% narrower than the
+short panel's under this budget. Both include the generating value
+0.04522668. Every interval-pricing call completed. Widths include
+computational slack from unresolved boxes, so their difference
+is specific to this run and the chosen subdivision budget.
+See [machine-readable results](../results/box_confidence_demo.json).
+
 ```sh
 OPENBLAS_NUM_THREADS=1 python -m research.box_confidence_demo /tmp/spx_box_confidence.json
 ```
