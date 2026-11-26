@@ -2,6 +2,8 @@
 
 The [2022 SPX pilot](research/SPX_2022_RESULTS.md) applies a development-locked, equal-count comparison to the HistoricalData.net sample. On 84 September–December sessions, the mean daily SPX AM holdout midpoint RMSE was 8.07 index points for short-only calibration and 2.07 with training spread across maturities. See the [protocol](research/SPX_2022_PROTOCOL.md) for shared forward inputs, market data limitations, and reproduction commands.
 
+The [whole-expiry follow-up](research/SPX_EXPIRY_FOLLOWUP.md) withholds entire maturities from both 48-quote fits. On the same 84 later dates, with forwards estimated solely from other expiries, maturity spreading reduced daily mean RMSE from 7.66 to 1.87 at the interior target and from 19.07 to 6.42 at the longest eligible expiry.
+
 ## Official market-data demonstration and interval certification
 
 The [Cboe validation note](research/CBOE_VALIDATION.md) reports the
