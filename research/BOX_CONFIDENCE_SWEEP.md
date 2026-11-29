@@ -53,6 +53,10 @@ cutoff 720 to 960 was 5.6e-14 in normalized price units.
 
 [Full per-setting aggregates](../results/box_confidence_sweep.json)
 
+The [endpoint study](BOX_CONFIDENCE_ENDPOINTS.md) checks the two center
+settings with outward-verified feasible points and searches directed
+at the minimum and maximum variance separately.
+
 ```sh
 OPENBLAS_NUM_THREADS=1 python -m research.box_confidence_sweep /tmp/box_confidence_sweep.json --workers 8
 ```
