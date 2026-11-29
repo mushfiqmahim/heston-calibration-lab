@@ -49,3 +49,28 @@ bound after each box evaluation.
 ```sh
 OPENBLAS_NUM_THREADS=1 python -m research.box_confidence_endpoints /tmp/joint_spread.json --joint --panel spread --boxes 18 --workers 4
 ```
+
+For adaptive splits, select the coordinate with the largest outward
+contribution to the best joint target form. Every fifth split uses
+the fixed order as a fallback. This changes which boxes are visited,
+while the rejection and enclosure rules are identical.
+
+## Adaptive split results
+
+| Center setting | Verified short width lower bound | Adaptive spread width upper bound | Ordering established |
+|---|---:|---:|---|
+| Baseline | 0.00054382 | 0.00040328 | Spread is narrower |
+| Higher initial variance | 0.00048698 | 0.00054013 | Unresolved |
+
+At 24 boxes per endpoint, the baseline spread width upper bound
+is strictly below the short width lower bound. Their ratio gives
+a reduction of at least 25.8% within the declared baseline box at
+these fixed observations. The higher-variance bounds still overlap.
+This is a result for a specified synthetic scenario under the
+interval backend assumptions. The
+[adaptive traces](../results/box_confidence_joint_adaptive.json)
+include the observed quotes and each endpoint update.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m research.box_confidence_endpoints /tmp/joint_adaptive.json --joint --adaptive --panel spread --boxes 24 --workers 4
+```

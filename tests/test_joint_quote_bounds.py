@@ -27,3 +27,7 @@ class JointQuoteTests(unittest.TestCase):
         self.assertLess(lo, 2)
         self.assertGreater(hi, 2)
         self.assertLess(hi - lo, .1)
+        _, suggested_target, axis = joint_bounds(
+            box, [model, model], [2, 2], 1, iv.mpf(".01"), suggest_split=True)
+        self.assertEqual(suggested_target, (lo, hi))
+        self.assertEqual(axis, 0)

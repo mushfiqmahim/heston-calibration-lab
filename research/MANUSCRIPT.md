@@ -187,6 +187,19 @@ These are same-day pricing comparisons on one vendor sample.
 See [the follow-up](SPX_EXPIRY_FOLLOWUP.md) for the two carry rules,
 the complete metrics, and prior-art context in the pilot protocol.
 
+## 7.2. Synthetic variance-width certificate
+
+A joint interval calculation combines both standardized quote
+residuals with the one-year variance target over shared Heston
+parameter boxes. For the baseline center scenario, it gives an
+outer spread-panel width of 0.00040328, below the verified short-panel
+width lower bound of 0.00054382. This establishes at least a 25.8%
+reduction for that domain and its fixed synthetic observations.
+The higher-initial-variance center scenario remains unresolved.
+The bounds are conditional on the interval pricing backend and
+the stated domain and observation assumptions. See
+[the joint quote study](BOX_CONFIDENCE_JOINT.md).
+
 # 8. Limitations and next steps
 
 The theoretical proofs need independent expert review, including localized moment estimates and the comparison to prior uniform ATM expansion results. The [budgeted five-parameter projection](BOX_CONFIDENCE.md) covers a specified rectangular domain under the stated arithmetic and statistical assumptions. Sharper global enclosures and independent validation of the interval backend remain open. Real-market noise, covariance, liquidity, and model misspecification complicate the Gaussian experiment. Representative data and publication permissions must be obtained before broader empirical claims. The manuscript remains an AI-assisted research working draft. Author review, reproduction and appropriate disclosure are required before submission.
