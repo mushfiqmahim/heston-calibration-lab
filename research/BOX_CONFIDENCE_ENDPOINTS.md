@@ -55,6 +55,9 @@ The [machine-readable results](../results/box_confidence_endpoints.json)
 include all feasible points, their interval residual upper bounds,
 and box counts.
 
+The [joint quote follow-up](BOX_CONFIDENCE_JOINT.md) combines both
+prices to test box feasibility and tighten variance bounds directly.
+
 ```sh
 OPENBLAS_NUM_THREADS=1 python -m research.box_confidence_endpoints /tmp/variance_endpoints.json --boxes 14
 ```

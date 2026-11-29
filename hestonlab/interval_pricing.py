@@ -115,8 +115,9 @@ def interval_call(market,strike,t,p,tolerance=1e-5,dps=35,centered=False):
             from .interval_ad import half_shift_gradient
             with localcontext() as context:
                 context.prec=2*dps
-                midpoint=[real(str((Decimal(str(x[0]))+Decimal(str(x[1])))/2))
-                          if isinstance(x,(tuple,list)) else real(x) for x in p]
+                center_decimals=[(Decimal(str(x[0]))+Decimal(str(x[1])))/2
+                                 if isinstance(x,(tuple,list)) else Decimal(str(x)) for x in p]
+                midpoint=list(map(real,center_decimals))
             if any(y.a<x.a or y.b>x.b for x,y in zip(pars,midpoint)):
                 raise ArithmeticError("Rounded midpoint cannot be enclosed in parameter box")
             gradient=[iv.mpf(0) for _ in range(5)]
@@ -168,6 +169,8 @@ def interval_call(market,strike,t,p,tolerance=1e-5,dps=35,centered=False):
             dlo,dhi=_endpoints(direct+iv.mpf([-total.b,total.b]))
             mlo,mhi=_endpoints(mean_value+iv.mpf([-total.b,total.b]))
             result.update(direct_width=dhi-dlo,mean_value_width=mhi-mlo,
+                          center_quadrature_interval=_endpoints(center_price),
+                          center_parameters=list(map(str,center_decimals)),
                           quadrature_gradient_intervals=[_endpoints(x) for x in grad_price])
         return result
     finally:
