@@ -135,7 +135,8 @@ zero. Since H(T)=O(T^2), the bound is O(T^2), uniformly over strikes in a
 fixed bounded set. The implementation takes the minimum of this bound
 over several pre-specified corridors and the global bound of Proposition 1.
 The rate is an upper bound; a matching lower asymptotic rate for exact
-prices is NOT proved here.
+prices is NOT proved here (see SHARP_RATE.md for the matching lower bound
+over a sqrt(T)-scaled near-money strike window).
 
 ## Proposition 3: minimax inference of a one-year variance target
 
@@ -175,7 +176,10 @@ noise standard deviation is bounded away from zero. Proposition 2 gives
 D^2=O(n tau_n^4). If n tau_n^4->0, the minimax absolute-error risk has
 liminf at least Delta/2. More short-dated quotes are insufficient in this
 asymptotic regime. This does not apply to a fixed maturity panel with
-vanishing noise or to arbitrary real-market noise models.
+vanishing noise or to arbitrary real-market noise models. The thresholds
+assume quote-noise standard deviations bounded away from zero; if noise
+scales with the option premium (proportional to sqrt(tau) near the money),
+the threshold n tau^4 becomes n tau^3.
 
 For deterministic quote intervals of common half-width epsilon, if
 every model quote difference is <=2 epsilon, midpoint quotes are

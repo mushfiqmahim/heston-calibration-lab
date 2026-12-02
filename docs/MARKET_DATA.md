@@ -35,8 +35,9 @@ training and held-out price errors, and per-contract predictions. This is
 a single-snapshot interpolation test, not a temporal out-of-sample forecast
 or model of executable P&L. A synthetic round-trip test confirms parameter
 recovery with nonzero dividends and independently held-out strikes.
-The shorter-maturity range is deliberately excluded until additional
-quadrature stress tests are completed; the report includes the discrepancy
+This note originally excluded shorter maturities pending quadrature stress
+tests; those tests are now in results/quadrature_stress.csv (down to T = 0.05),
+and the SPX studies use maturities from 21 days with refined quadrature; the report includes the discrepancy
 between 320-node and 640-node quadrature at the fitted parameters. Market
 fits use 320 nodes with cutoff 360 rather than the original experiment's
 160 nodes with cutoff 180.

@@ -15,12 +15,6 @@ Seek licensed daily SPX European option quotes through OptionMetrics IvyDB US (W
 
 ## Outcomes and inference
 
-Primary outcome: date-level paired difference in holdout RMSE (index points) between short-only and maturity-spread Heston under the same budget. Secondary outcomes: MAE, spread-normalized error, fraction inside bid–ask, calibration failure rate, parameter/target range, and maturity-stratified error. Report median and interquartile ranges, paired date-level block-bootstrap intervals (prespecified 6-month blocks, sensitivity 3/12), regime splits and all failures. Holdout prices are market proxies, not exact model truth; bid–ask ranges are not Gaussian confidence intervals.
+Primary outcome: date-level paired difference in holdout RMSE (index points) between short-only and maturity-spread Heston under the same budget. Secondary outcomes: implied-volatility RMSE, MAE, spread-normalized error, fraction inside bid–ask, calibration failure rate, parameter/target range, and maturity-stratified error. Report median and interquartile ranges, paired date-level block-bootstrap intervals (prespecified 6-month blocks, sensitivity 3/12), regime splits and all failures. Holdout prices are market proxies, not exact model truth; bid–ask ranges are not Gaussian confidence intervals.
 
 For empirical variance-target precision, compare against a model-free listed-strike variance proxy when feasible, explicitly report truncation, maturity interpolation and liquidity limitations, and do not treat realized variance as the risk-neutral expectation. Estimate quote covariance only with separate information or perform declared noise scenarios; no nominal confidence claims if its calibration is unverified. Report all tests even if maturity spreading underperforms. This is a pricing experiment, not a trading performance backtest.
-
-## Draft institutional access inquiry
-
-Subject: Historical SPX option quote data for undergraduate quantitative research
-
-Hello, I am a Berea College mathematics and quantitative economics student working on a research project on stochastic-volatility calibration. Does Berea have access to OptionMetrics IvyDB US via WRDS, or another historical SPX option-chain database? I am looking for monthly end-of-day option quotes spanning multiple years, including strikes, expirations, bid/ask and underlying and interest-rate information. I would also like to understand what aggregate research results can be published and whether faculty sponsorship is required. Thank you for your guidance.

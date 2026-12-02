@@ -12,7 +12,7 @@ empirical study or publication-ready licensed dataset.
 | Sample date | Official product page | Raw archive SHA-256 |
 |---|---|---|
 | 2016-01-04 | [Legacy index EOD summary](https://datashop.cboe.com/end-of-day-options-summary) | e7e2a0c075e8783551f3b107d45b94716f67d14c46e29c6b572d492a0c896590 |
-| 2023-08-25 | [Option EOD summary](https://datashop.cboe.com/option-eod-summary) | 981be1aafe6970e798d5be42f049e6c5b6e507f01cb1509ab513e4e08da24 |
+| 2023-08-25 | [Option EOD summary](https://datashop.cboe.com/option-eod-summary) | 981be1aafe6970e798d5be42f049e6c5b6e507f01cb1509ab513e9bc2e08da24 |
 
 No raw vendor data or individual quote records are committed.
 The repository contains code, checksums, fit parameters and aggregate

@@ -1,26 +1,34 @@
 # Heston Calibration Lab
 
-**Which option quotes actually pin down a stochastic-volatility model, and how much pricing uncertainty is left after you calibrate?**
+**If you can fit a stochastic-volatility model to only a fixed number of option quotes, which quotes should you use, and how much pricing uncertainty is left?**
 
-This repository implements Heston option pricing and calibration in Python and uses it to study that question on synthetic data, official Cboe sample option chains, and a July–December 2022 SPX option sample.
+A Python Heston pricer and calibrator (cross-checked against an independent second pricer; 40 tests), studied on synthetic data, two official Cboe sample dates and a July–December 2022 SPX option sample.
+
+**Headline:** with the same 48-quote budget, spreading calibration quotes across maturities instead of using only 21–90-day options cut same-day held-out SPX pricing error from **8.07 to 2.07 index points** (midpoint RMSE, September–December 2022), lower on **all 84 test days**. The rules were locked on July–August data before the test period was run. The gain is concentrated in maturities the short-only fit never saw, and this is a same-day pricing test, not a trading or hedging backtest.
+
+![Held-out pricing error on the Cboe sample dates](results/cboe_validation.png)
+
+*Held-out RMSE on the two Cboe demonstration dates, which use a different design from the SPX 2022 study (details below).*
 
 ## Key results
 
-**1. Spreading a fixed quote budget across maturities sharply reduces same-day held-out pricing error on real SPX data, mainly by avoiding maturity extrapolation.**
-With the same 48-quote budget, calibrating only to maturities of 90 days or less was compared against spreading the quotes across the full maturity range. The main-test rules were locked on July–August data before the September–December test was run. The whole-expiry rows come from a follow-up designed after the main results were known; its code was committed before its own September–December run, and the target expiry's forward is estimated from other expiries only. In the interior fold only the short-only arm extrapolates; in the longest-expiry fold both arms do.
+**1. Spreading a fixed quote budget across maturities sharply reduces same-day held-out pricing error on real SPX data.**
+With the same 48-quote budget, calibrating only to maturities of 21–90 calendar days was compared against spreading the quotes across the full eligible range (up to 550 days). The main-test rules were locked on July–August data before the September–December test was run. The whole-expiry rows come from a follow-up designed after the main results were known; its code was committed before its own September–December run, and the target expiry's forward is estimated from other expiries only. In the interior fold only the short-only arm extrapolates; in the longest-expiry fold both arms do.
 
 | Test (Sep–Dec 2022, 84 trading days) | Short maturities only | Spread across maturities |
 |---|---:|---:|
 | SPX AM held-out midpoint RMSE (index points) | 8.07 | 2.07 |
-| Whole held-out expiry, interior target | 7.66 | 1.87 |
-| Whole held-out expiry, longest eligible expiry | 19.07 | 6.42 |
+| Whole held-out expiry, interior target (median 142 days) | 7.66 | 1.87 |
+| Whole held-out expiry, longest eligible (median 173 days) | 19.07 | 6.42 |
 
-SPX AM midpoint RMSE was lower for the spread arm on all 84 test days (five-day block-bootstrap 95% interval for the difference: 3.75 to 8.38 index points). The independent SPXW PM sensitivity showed a smaller gain (3.20 to 2.10, lower on 81 of 84 days). Fitted prices fell inside the quoted bid–ask spread for only about 18–19% of AM held-out quotes in both arms.
+SPX AM midpoint RMSE was lower for the spread arm on all 84 test days (five-day block-bootstrap 95% interval for the difference: 3.75 to 8.38 index points). The separate SPXW PM sensitivity showed a smaller gain (3.20 to 2.10, lower on 81 of 84 days). Fitted prices fell inside the quoted bid–ask spread for only about 18–19% of AM held-out quotes in both arms.
+
+The gain is concentrated in expiries beyond 90 days, which the short-only arm never saw: its mean daily RMSE was 10.77 there, versus 0.63 on held-out strikes at its own training expiries. The spread arm's error on those same short-dated contracts was not computed separately, so it is not yet known whether spreading the budget costs accuracy at short maturities. This result is also not a test of the T → 0 theory in result 2: the short-only fit's extrapolation errors may reflect Heston's known difficulty fitting the whole maturity term structure (misspecification) as much as weak identification.
 
 On two official Cboe sample dates (1,516 usable quotes), a similar equal-count comparison reduced mean held-out RMSE from 5.24 to 1.15 (2016) and from 5.26 to 2.06 (2023). That comparison used a different design: short-only meant maturities up to 0.5 years, the budget matched the short panel (55 and 430 quotes), and the spread arm was averaged over five random stratified draws. See [SPX 2022 results](docs/SPX_2022_RESULTS.md), [whole-expiry follow-up](docs/SPX_EXPIRY_FOLLOWUP.md) and [Cboe validation](docs/CBOE_VALIDATION.md).
 
 **2. Noisy short-dated quotes carry almost no information about long-run variance.**
-Take two Heston models with the same initial variance, vol-of-vol and correlation that differ only in mean reversion and long-run variance, chosen so their initial variance drift matches. Their vanilla prices differ by at most order T² as maturity T → 0. In a concrete example, nine one-day options differ in price by at most about $0.000016 on a $100 underlying, while the two models' one-year variance-swap strikes imply volatilities of 22.97% and 21.37%. For near-money strikes the largest price gap is exactly of order T² for nonzero correlation and T^(5/2) for zero correlation. With exact, noise-free prices, short maturities would still identify all five parameters; the obstruction is quote noise. See [theory](docs/THEORY.md) and [sharp rate](docs/SHARP_RATE.md).
+Take two Heston models with the same initial variance, vol-of-vol and correlation that differ only in mean reversion and long-run variance, chosen so their initial variance drift matches. Their vanilla prices differ by at most order T² as maturity T → 0. In a concrete example, nine one-day options differ in price by at most about $0.000016 on a $100 underlying (computed numerically), while the two models' one-year variance-swap strikes imply volatilities of 22.97% and 21.37%. Over a near-money strike window scaled by √T (|log(K/S₀)| ≤ L√T), the largest call-price gap is of exact order T² when ρ ≠ 0 and T^(5/2) when ρ = 0 (working proof). With ρ ≠ 0 the T² term is a skew effect that vanishes at the money and appears consistent with known small-time implied-volatility expansions (Forde–Jacquier–Lee 2012); the self-contained coupling proof, not the rate itself, is the contribution here. Given the exact call curve at every strike for all maturities near zero, short maturities would still identify all five parameters; the obstruction is quote noise. See [theory](docs/THEORY.md) and [sharp rate](docs/SHARP_RATE.md).
 
 ![Short-maturity identification](results/short_maturity.png)
 
@@ -51,20 +59,20 @@ Requires Python 3.10+.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e . pytest
+python -m pip install -e ".[dev,plots]"
 python -m pytest -q          # 40 tests: pricing, identifiability bounds, interval enclosures, market-data handling
 ```
 
-Reproduce a few headline pieces (all synthetic, no data download needed):
+Reproduce a few headline pieces (all synthetic, no data download needed). Research scripts write into `results/` by default, which overwrites the committed outputs, so pass `--output` to a scratch folder where a script supports it:
 
 ```bash
 python -m research.reference_check       # cross-check the two independent pricers
 python -m research.short_maturity        # short-maturity identification example
 python -m research.sharp_rate            # sharp T^2 / T^(5/2) separation rates
-python -m research.run_experiment --repeats 4 --paths 6000   # quick quote-selection benchmark
+python -m research.run_experiment --repeats 4 --paths 6000 --output /tmp/hcl-quick   # quick benchmark
 ```
 
-The market-data experiments need the free vendor samples, which are **not** included in this repository. Download links, checksums and exact commands are in the [SPX 2022 protocol](docs/SPX_2022_PROTOCOL.md) and the [Cboe validation note](docs/CBOE_VALIDATION.md). The full list of experiment commands is in the [research log](docs/RESEARCH_LOG.md#reproduce).
+The market-data experiments need the free vendor samples, which are **not** included in this repository. Download links, checksums and exact commands are in the [SPX 2022 protocol](docs/SPX_2022_PROTOCOL.md) and the [Cboe validation note](docs/CBOE_VALIDATION.md). The synthetic experiment commands are listed in the [research log](docs/RESEARCH_LOG.md#reproduce).
 
 ## Documentation
 
@@ -83,8 +91,10 @@ The market-data experiments need the free vendor samples, which are **not** incl
 
 - The empirical evidence is one half-year SPX sample plus two Cboe demonstration dates, not a multi-year licensed panel.
 - Evaluation is same-day pricing of held-out strikes (and, in the follow-up, held-out expiries). It is not a forecast, hedging or trading test. In the main SPX AM test the spread arm saw every scored expiry, while short-only extrapolated for about half of the held-out quotes.
-- The comparison changes maturity coverage and strike sampling together, so the gain cannot be attributed to maturity spread alone. Both arms share forwards from long-expiry put–call parity.
-- Discounting is fixed at an illustrative 3%. The vendor files have no quote-update timestamps, so quote synchronicity cannot be verified. Most fitted prices still lie outside the quoted bid–ask spread.
+- The comparison changes maturity coverage and strike sampling together, so the gain cannot be attributed to maturity spread alone. Both arms use the same per-expiry parity forwards, including at expiries beyond the short-only training range.
+- Errors are measured in index points, which weights long-dated, high-vega contracts most heavily; implied-volatility-scale errors have not yet been reported.
+- In the SPX AM test, 22 of 84 short-only fits (and 17 spread fits) ended on a parameter bound, so extrapolated long-maturity prices partly depend on the chosen parameter box.
+- Discounting is fixed at an illustrative 3%, although USD short rates rose by more than 1.5 percentage points during the sample; this bias grows with maturity and may affect the two arms differently. The vendor files have no quote-update timestamps, so quote synchronicity cannot be verified. Most fitted prices still lie outside the quoted bid–ask spread.
 - The proofs are working derivations that still need independent review. Novelty relative to the Heston short-time asymptotics literature (e.g. Forde–Jacquier–Lee 2012) is not established.
 - Interval-arithmetic enclosures depend on mpmath's experimental interval backend and are not yet a global confidence set.
 - This is research code, not a production pricer or trading system.

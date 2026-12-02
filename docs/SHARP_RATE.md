@@ -201,7 +201,10 @@ Hence sup |C-C'| is bounded below by a positive constant times
 e^(m+1)=T^((m+1)/2). Combine with the upper bounds. QED.
 
 This is a statement about the supremum over a compact standardized
-near-money strike window, not about every individual strike. Its
+near-money strike window, not about every individual strike. With nonzero
+correlation the leading term is a skew effect: it vanishes at the forward
+and is largest away from the money, consistent with known small-time
+implied-volatility expansions (Forde, Jacquier and Lee 2012). Its
 lower-bound constant need not be practically large.
 
 ## Statistical consequence: sharp oracle separation threshold

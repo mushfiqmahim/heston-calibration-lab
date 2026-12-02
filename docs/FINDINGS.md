@@ -2,7 +2,7 @@
 
 ## Mathematical identifiability contribution
 
-[Theory note](THEORY.md) gives five proved propositions, including an
+[Theory note](THEORY.md) gives five propositions with working proofs (internally audited, not independently reviewed), including an
 explicit common-noise short-maturity coupling bound, its refined O(T^2)
 version for matched initial variance drift, a finite-sample two-point
 minimax risk lower bound, and exact parameter identification from
