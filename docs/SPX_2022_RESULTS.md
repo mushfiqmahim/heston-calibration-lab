@@ -47,3 +47,7 @@ The normal module entry point completed both phases using the repository's bound
 The comparison measures same-day Heston pricing on dates after development, using a common holdout and 48 training quotes per arm. The shared carry proxy uses separate call/put references at each expiry, including long expiries. A fixed 3% discount convention and unavailable quote-update times limit the interpretation. Any differences reflect the complete sampling and calibration design on this sample, including variation in which strikes the maturity allocation selects. The result does not establish forecast accuracy or executable trading performance.
 
 The related work in the [protocol](SPX_2022_PROTOCOL.md) explains the precedents for parameter confounding, flat calibration objectives and maturity holdouts. The contribution here is the locked matched-count experiment on this archive.
+
+## Follow-up analyses
+
+Post-hoc robustness checks (maturity buckets, implied-volatility errors, parity-estimated discounting and wider parameter bounds) are reported separately in [SPX_FOLLOWUPS.md](SPX_FOLLOWUPS.md).
