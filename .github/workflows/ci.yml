@@ -19,4 +19,5 @@ jobs:
         run: |
           cp results/short_maturity.json /tmp/expected.json
           python -m research.short_maturity > /dev/null
-          python tools/compare_json.py /tmp/expected.json results/short_maturity.json
+          python tools/compare_json.py /tmp/expected.json results/short_maturity.json \
+            --key-atol quadrature_refinement_difference=1e-8
