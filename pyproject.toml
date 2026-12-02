@@ -1,10 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "heston-calibration-lab"
 version = "0.1.0"
 description = "Research on goal-oriented option calibration and pricing uncertainty"
+readme = "README.md"
+authors = [{ name = "Mushfiq Mahim" }]
 requires-python = ">=3.10"
-license = { file = "LICENSE" }
-dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "mpmath>=1.3"]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "mpmath>=1.3,<2"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "pyflakes"]
+
+[project.urls]
+Repository = "https://github.com/mushfiqmahim/heston-calibration-lab"
 
 [tool.setuptools.packages.find]
 include = ["hestonlab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

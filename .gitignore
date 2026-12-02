@@ -3,3 +3,13 @@ __pycache__/
 .venv/
 *.egg-info/
 .DS_Store
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+.ipynb_checkpoints/
+.env
+# Vendor market data must never be committed (licence forbids redistribution)
+data/
+*.zip

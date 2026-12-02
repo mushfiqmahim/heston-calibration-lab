@@ -63,7 +63,12 @@ def characteristic(u, t, p, market):
 
 
 def heston_calls(market, strikes, maturities, p, nodes=160, cutoff=180.0):
-    """Vectorized European calls; positive maturities, benchmark by refinement."""
+    """Vectorized Heston European call prices.
+
+    The default quadrature (nodes=160, cutoff=180) is intended for maturities
+    of roughly 0.1 years or longer. Very short maturities need a larger
+    cutoff and more nodes; check any result by refining both.
+    """
     k, t = np.broadcast_arrays(np.asarray(strikes, float), np.asarray(maturities, float))
     shape = k.shape
     k, t = k.ravel()[:,None], t.ravel()[:,None]
