@@ -1,30 +1,30 @@
 {
   "atm": {
-    "c_optimal_minus_baseline_rmse": -0.006084472864295823,
+    "c_optimal_minus_baseline_rmse": -0.00577474570967091,
     "bootstrap_percentiles_95": [
-      -0.01544859150455163,
-      0.0034225495288957705
+      -0.013962214793307462,
+      0.002265673795890013
     ]
   },
   "d-optimal": {
-    "c_optimal_minus_baseline_rmse": -0.003798468133160579,
+    "c_optimal_minus_baseline_rmse": -0.0034923544609634025,
     "bootstrap_percentiles_95": [
-      -0.010794641162345353,
-      0.002825039036690428
+      -0.011168969473397546,
+      0.004031976327005081
     ]
   },
   "random": {
-    "c_optimal_minus_baseline_rmse": 0.0036712022738064273,
+    "c_optimal_minus_baseline_rmse": 0.003975665115280802,
     "bootstrap_percentiles_95": [
-      -0.004296644248003596,
-      0.01159474750322923
+      -0.004626850080343397,
+      0.012326063446595138
     ]
   },
   "uniform": {
-    "c_optimal_minus_baseline_rmse": 0.005795556899034507,
+    "c_optimal_minus_baseline_rmse": 0.006102487411240955,
     "bootstrap_percentiles_95": [
-      -0.005708280553857443,
-      0.017768137730743136
+      -0.0031659525281042453,
+      0.01688732323879643
     ]
   }
 }

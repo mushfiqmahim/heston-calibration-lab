@@ -150,14 +150,17 @@ production pricer, or a claim of novel mathematical theory.
 |---|---:|
 | Uniform strike/maturity grid | 0.03547 |
 | Random | 0.03759 |
-| Target-oriented (c-optimal) | 0.04127 |
+| Target-oriented (c-optimal) | 0.04157 |
 | D-optimal | 0.04506 |
 | Near-ATM | 0.04735 |
 
 All 240 final numerical fits reported convergence. The target-oriented
 method did **not** beat the uniform grid in this experiment. A paired
 stratified bootstrap of its RMSE difference versus the uniform grid gave
-the descriptive 95% percentile interval [-0.00571, 0.01777] dollars.
+the descriptive 95% percentile interval [-0.00317, 0.01689] dollars.
+(Regenerated in December 2026 with the current pricing and calibration code;
+the first version reported c-optimal RMSE $0.04127 and interval
+[-0.00571, 0.01777]. The other four methods were unchanged to five decimals.)
 These results motivate studying robustness to weakly identified pilot
 calibrations rather than assuming target-specific selection always wins.
 

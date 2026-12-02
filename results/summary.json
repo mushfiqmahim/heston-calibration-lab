@@ -2,42 +2,49 @@
   "config": {
     "repeats": 12,
     "paths": 12000,
-    "seed": 20261123
+    "seed": 20261123,
+    "ensemble": false,
+    "output": "results"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
   },
   "metrics": {
     "random": {
       "trials": 48,
-      "asian_rmse": 0.03759415207381411,
-      "median_local_target_se": 0.06120648747417187,
-      "mean_holdout_vanilla_rmse": 0.13683013308683506,
+      "asian_rmse": 0.037596170457509376,
+      "median_local_target_se": 0.06114020759654365,
+      "mean_holdout_vanilla_rmse": 0.13683019291507245,
       "fit_success_fraction": 1.0
     },
     "atm": {
       "trials": 48,
-      "asian_rmse": 0.04734982721191636,
-      "median_local_target_se": 0.08212279394661226,
-      "mean_holdout_vanilla_rmse": 0.15706969057211764,
+      "asian_rmse": 0.04734658128246108,
+      "median_local_target_se": 0.08036602221980127,
+      "mean_holdout_vanilla_rmse": 0.1570696854289995,
       "fit_success_fraction": 1.0
     },
     "uniform": {
       "trials": 48,
-      "asian_rmse": 0.03546979744858603,
-      "median_local_target_se": 0.05676476369166798,
-      "mean_holdout_vanilla_rmse": 0.06674073319281186,
+      "asian_rmse": 0.03546934816154923,
+      "median_local_target_se": 0.05654495083584836,
+      "mean_holdout_vanilla_rmse": 0.06674076809371626,
       "fit_success_fraction": 1.0
     },
     "d-optimal": {
       "trials": 48,
-      "asian_rmse": 0.04506382248078111,
-      "median_local_target_se": 0.06211129080696936,
-      "mean_holdout_vanilla_rmse": 0.06977525895541115,
+      "asian_rmse": 0.04506419003375358,
+      "median_local_target_se": 0.06256686059829741,
+      "mean_holdout_vanilla_rmse": 0.06977536136332767,
       "fit_success_fraction": 1.0
     },
     "c-optimal": {
       "trials": 48,
-      "asian_rmse": 0.04126535434762054,
-      "median_local_target_se": 0.06824999385209161,
-      "mean_holdout_vanilla_rmse": 0.144608281075582,
+      "asian_rmse": 0.04157183557279018,
+      "median_local_target_se": 0.06825014331808707,
+      "mean_holdout_vanilla_rmse": 0.14587427129480043,
       "fit_success_fraction": 1.0
     }
   }

@@ -2,8 +2,10 @@
 import argparse
 import csv
 import json
+import platform
 from pathlib import Path
 import numpy as np
+import scipy
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -105,7 +107,8 @@ def main():
             "mean_holdout_vanilla_rmse":float(np.mean([r["vanilla_holdout_rmse"] for r in rows])),
             "fit_success_fraction":float(np.mean([r["optimizer_success"] for r in rows])),
         }
-    (out/"summary.json").write_text(json.dumps(dict(config=vars(args),metrics=summary),indent=2)+"\n")
+    environment=dict(python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__)
+    (out/"summary.json").write_text(json.dumps(dict(config=vars(args),environment=environment,metrics=summary),indent=2)+"\n")
     fig,ax=plt.subplots(figsize=(8,4))
     ax.bar(methods,[summary[m]["asian_rmse"] for m in methods],color="#246c93")
     ax.set_ylabel("Asian call valuation RMSE ($)")

@@ -53,7 +53,7 @@ weighted calibration, Monte Carlo simulation, and local experimental design.
 
 The main experiment compared five policies on 48 common noisy synthetic
 surfaces. A fixed strike/maturity grid attained the lowest sampled target
-RMSE ($0.03547); a conventional target-oriented design was worse ($0.04127).
+RMSE ($0.03547); a conventional target-oriented design was worse ($0.04157).
 A separate 16-trial follow-up found that a scenario-ensemble extension
 improved on the single-pilot design, but not on the random baseline.
 Sparse calibration profiles demonstrated materially different feasible
