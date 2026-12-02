@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 from hestonlab.pricing import Market, bs_call, heston_calls, asian_payoffs, barrier_payoffs, variance_swap
-from hestonlab.calibration import fit, encode, decode, jacobian, select, information, ensemble_select
+from hestonlab.calibration import fit, encode, decode, select, information, ensemble_select
 from hestonlab.reference import lewis_calls
 
 

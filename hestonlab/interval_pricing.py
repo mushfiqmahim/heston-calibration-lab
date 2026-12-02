@@ -11,6 +11,7 @@ import numpy as np
 
 
 def real(x):
+    """Convert a number or a (low, high) pair to an mpmath interval."""
     if isinstance(x,(tuple,list)):
         if len(x)!=2:raise ValueError("Interval inputs require two endpoints")
         return iv.mpf([str(x[0]),str(x[1])])

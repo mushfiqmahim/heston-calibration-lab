@@ -57,6 +57,7 @@ def normalize_quotes(rows):
 
 
 def calibrate_snapshot(rows):
+    """Normalize one option snapshot, fit Heston on training quotes and score the holdout quotes."""
     records,parity=normalize_quotes(rows)
     if len(records)<12 or len(parity)<2:
         raise ValueError("insufficient usable paired quotes across maturities")
@@ -84,4 +85,5 @@ def calibrate_snapshot(rows):
 
 
 def read_snapshot(path):
+    """Read an option snapshot CSV into a list of row dictionaries."""
     with open(path,newline="") as f:return list(csv.DictReader(f))

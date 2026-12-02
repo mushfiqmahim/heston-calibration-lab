@@ -16,6 +16,7 @@ def pair_information(prices,targets,noise,min_gap):
 
 
 def worst_two_point_risk(info,gaps,selected):
+    """Largest Gaussian two-point testing risk over candidate model pairs for a chosen quote set."""
     squared=np.sum(info[:,np.asarray(selected,int)],axis=1)
     return float(np.max(gaps*ndtr(-np.sqrt(squared)/2)))
 

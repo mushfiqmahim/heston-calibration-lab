@@ -49,7 +49,7 @@ Requires Python 3.10+.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python -m pip install -e . pytest
 python -m pytest -q          # 40 tests: pricing, identifiability bounds, interval enclosures, market-data handling
 ```
 

@@ -8,6 +8,7 @@ from scipy.optimize import brentq
 
 @dataclass(frozen=True)
 class Market:
+    """Spot price and continuously compounded interest and dividend rates."""
     spot: float = 100.0
     rate: float = 0.03
     dividend: float = 0.0
@@ -19,6 +20,7 @@ HIGH = np.array([0.20, 8.0, 0.20, 1.2, 0.8])
 
 
 def bs_call(market, strike, maturity, sigma):
+    """Black-Scholes price of a European call."""
     s, r, q = market.spot, market.rate, market.dividend
     k, t = np.asarray(strike), np.asarray(maturity)
     d1 = (np.log(s/k) + (r-q+sigma*sigma/2)*t)/(sigma*np.sqrt(t))
@@ -27,6 +29,7 @@ def bs_call(market, strike, maturity, sigma):
 
 
 def implied_vol(market, strike, maturity, price):
+    """Black-Scholes implied volatility of a call price, or NaN outside no-arbitrage bounds."""
     intrinsic = max(market.spot*np.exp(-market.dividend*maturity)
                     -strike*np.exp(-market.rate*maturity), 0)
     upper = market.spot*np.exp(-market.dividend*maturity)
@@ -38,6 +41,7 @@ def implied_vol(market, strike, maturity, price):
 
 @lru_cache(maxsize=16)
 def quadrature(nodes, cutoff):
+    """Gauss-Legendre nodes and weights on [0, cutoff]."""
     x, w = np.polynomial.legendre.leggauss(nodes)
     return (x+1)*cutoff/2, w*cutoff/2
 
@@ -112,5 +116,6 @@ def barrier_payoffs(market, p, z1, z2, maturity=1., strike=100., barrier=85., mo
 
 
 def variance_swap(p, maturity=1.):
+    """Fair variance-swap strike (expected average variance) under Heston parameters p."""
     v0, kappa, theta, _, _ = p
     return theta+(v0-theta)*(-np.expm1(-kappa*maturity))/(kappa*maturity)

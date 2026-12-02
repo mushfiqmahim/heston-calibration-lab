@@ -78,6 +78,7 @@ def directional_box_lower(observed,anchor_means,price_boxes,covariance):
 
 
 def project_interval(mask,lower_targets,upper_targets=None):
+    """Smallest interval containing the target values of all accepted cells, or None if none are accepted."""
     lower=np.asarray(lower_targets)
     upper=lower if upper_targets is None else np.asarray(upper_targets)
     return (float(lower[mask].min()),float(upper[mask].max())) if np.any(mask) else None

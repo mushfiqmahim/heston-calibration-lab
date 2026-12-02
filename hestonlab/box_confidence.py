@@ -11,6 +11,7 @@ from .interval_pricing import _endpoints, interval_call, real
 
 @dataclass(frozen=True)
 class Quote:
+    """One observed call quote with its maturity, strike and noise standard deviation."""
     strike: float
     maturity: float
     observed: float

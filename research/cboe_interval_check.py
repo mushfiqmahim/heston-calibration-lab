@@ -6,7 +6,6 @@ conditional on the fitted parameters/carry, not the accuracy of market quotes.
 import argparse
 import json
 from pathlib import Path
-import numpy as np
 from hestonlab.market_data import normalize_quotes
 from hestonlab.pricing import Market,heston_calls
 from hestonlab.interval_pricing import interval_call

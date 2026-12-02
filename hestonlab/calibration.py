@@ -7,14 +7,17 @@ SPAN = HIGH-LOW
 
 
 def decode(x):
+    """Map scaled coordinates in [0, 1] to Heston parameters (v0, kappa, theta, xi, rho)."""
     return LOW+SPAN*np.asarray(x)
 
 
 def encode(p):
+    """Map Heston parameters (v0, kappa, theta, xi, rho) to scaled coordinates in [0, 1]."""
     return (np.asarray(p)-LOW)/SPAN
 
 
 def fit(market, k, t, prices, noise, starts, indices=None, nodes=160, cutoff=180.):
+    """Fit Heston parameters to call prices by noise-weighted least squares, keeping the best of several starts."""
     indices = np.arange(len(k)) if indices is None else np.asarray(indices)
     k, t, prices, noise = [np.asarray(a)[indices] for a in (k,t,prices,noise)]
     def residual(x):
@@ -27,6 +30,7 @@ def fit(market, k, t, prices, noise, starts, indices=None, nodes=160, cutoff=180
 
 
 def jacobian(fun, x, step=1e-4):
+    """Central-difference Jacobian of fun at scaled point x, clipped to the unit box."""
     x = np.asarray(x,float)
     columns = []
     for i in range(len(x)):
@@ -38,6 +42,7 @@ def jacobian(fun, x, step=1e-4):
 
 
 def information(j, indices, ridge=1e-5):
+    """Ridge-regularized information matrix J'J for the selected quote rows."""
     j = j[np.asarray(indices,dtype=int)]
     return j.T@j+ridge*np.eye(j.shape[1])
 
