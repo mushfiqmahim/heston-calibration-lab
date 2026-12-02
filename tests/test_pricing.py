@@ -61,6 +61,19 @@ class Tests(unittest.TestCase):
                         g@np.linalg.solve(information(j,initial),g))
         np.testing.assert_array_equal(ids,ensemble_select([(j,g)],initial,3))
 
+    def test_default_quadrature_short_maturity(self):
+        m,p=Market(),(.04,2.,.04,.5,-.7)
+        k=np.array([80.,90.,100.,110.,120.])
+        for t in (1/365,7/365):
+            default=heston_calls(m,k,t,p)
+            refined=heston_calls(m,k,t,p,1024,8000.)
+            self.assertTrue(np.all(default>=-1e-10))
+            np.testing.assert_allclose(default,refined,atol=1e-5)
+
+    def test_default_quadrature_unchanged_for_longer_maturities(self):
+        m,p=Market(),(.04,2.,.04,.5,-.7)
+        k,t=np.meshgrid(np.arange(75.,126.,5.),[.1,.25,1.,2.])
+        np.testing.assert_array_equal(heston_calls(m,k,t,p),heston_calls(m,k,t,p,160,180.))
 
 if __name__=="__main__":
     unittest.main()

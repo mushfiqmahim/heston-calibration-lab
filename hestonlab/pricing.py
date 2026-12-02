@@ -17,6 +17,8 @@ class Market:
 # Parameter order throughout the project: v0, kappa, theta, xi, rho.
 LOW = np.array([0.005, 0.1, 0.005, 0.05, -0.95])
 HIGH = np.array([0.20, 8.0, 0.20, 1.2, 0.8])
+DEFAULT_NODES, DEFAULT_CUTOFF = 160, 180.0
+SHORT_MATURITY = 0.1  # below this, default quadrature is widened
 
 
 def bs_call(market, strike, maturity, sigma):
@@ -62,18 +64,24 @@ def characteristic(u, t, p, market):
     return np.exp(1j*u*(market.rate-market.dividend)*t+c+b*v0)
 
 
-def heston_calls(market, strikes, maturities, p, nodes=160, cutoff=180.0):
+def heston_calls(market, strikes, maturities, p, nodes=None, cutoff=None):
     """Vectorized Heston European call prices.
 
-    The default quadrature (nodes=160, cutoff=180) is intended for maturities
-    of roughly 0.1 years or longer. Very short maturities need a larger
-    cutoff and more nodes; check any result by refining both.
+    When nodes and cutoff are not given, the quadrature uses 160 nodes and
+    cutoff 180 for maturities of 0.1 years or longer (the setting behind all
+    published results) and widens both by sqrt(0.1 / shortest maturity) for
+    shorter maturities, where the integrand decays more slowly. Explicit
+    nodes and cutoff are always used as given; check results by refining both.
     """
     k, t = np.broadcast_arrays(np.asarray(strikes, float), np.asarray(maturities, float))
     shape = k.shape
     k, t = k.ravel()[:,None], t.ravel()[:,None]
     if np.any(k<=0) or np.any(t<=0) or market.spot<=0:
         raise ValueError("spot, strikes, maturities must be positive")
+    if nodes is None or cutoff is None:
+        scale = max(1.0, np.sqrt(SHORT_MATURITY/t.min()))
+        nodes = int(np.ceil(DEFAULT_NODES*scale)) if nodes is None else nodes
+        cutoff = DEFAULT_CUTOFF*scale if cutoff is None else cutoff
     u, w = quadrature(nodes, cutoff)
     phase = np.exp(-1j*u*np.log(k/market.spot))/(1j*u)
     phi2 = characteristic(u, t, p, market)

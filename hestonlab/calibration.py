@@ -16,7 +16,7 @@ def encode(p):
     return (np.asarray(p)-LOW)/SPAN
 
 
-def fit(market, k, t, prices, noise, starts, indices=None, nodes=160, cutoff=180.):
+def fit(market, k, t, prices, noise, starts, indices=None, nodes=None, cutoff=None):
     """Fit Heston parameters to call prices by noise-weighted least squares, keeping the best of several starts."""
     indices = np.arange(len(k)) if indices is None else np.asarray(indices)
     k, t, prices, noise = [np.asarray(a)[indices] for a in (k,t,prices,noise)]
