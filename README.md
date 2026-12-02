@@ -91,4 +91,8 @@ The market-data experiments need the free vendor samples, which are **not** incl
 
 ## License
 
-Code is released under the [MIT License](LICENSE). Market data used in the experiments is not included and remains subject to each vendor's terms.
+Code is released under the [MIT License](LICENSE).
+
+## Data sources
+
+SPX 2022 data: [HistoricalData.net](https://historicaldata.net/) free July–December 2022 options sample. Validation samples: [Cboe DataShop](https://datashop.cboe.com/) free end-of-day demonstration files. No raw vendor data is included in this repository, only code and aggregate results; each dataset remains subject to its provider's terms.
