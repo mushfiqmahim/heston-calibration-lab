@@ -88,3 +88,7 @@ The market-data experiments need the free vendor samples, which are **not** incl
 - The proofs are working derivations that still need independent review. Novelty relative to the Heston short-time asymptotics literature (e.g. Forde–Jacquier–Lee 2012) is not established.
 - Interval-arithmetic enclosures depend on mpmath's experimental interval backend and are not yet a global confidence set.
 - This is research code, not a production pricer or trading system.
+
+## License
+
+Code is released under the [MIT License](LICENSE). Market data used in the experiments is not included and remains subject to each vendor's terms.
