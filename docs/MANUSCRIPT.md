@@ -2,7 +2,7 @@
 title: "Exact Identification and Noisy Short-Maturity Non-Identification in the Heston Model"
 subtitle: "Sharp matched-pair separation, calibration uncertainty, and empirical design"
 author: "Working research draft for Mushfiq Mahim"
-date: "November 2026 — AI-assisted draft; not for submission"
+date: "November 2026"
 geometry: margin=1in
 fontsize: 11pt
 ---
