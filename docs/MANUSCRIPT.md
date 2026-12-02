@@ -202,7 +202,7 @@ the stated domain and observation assumptions. See
 
 # 8. Limitations and next steps
 
-The theoretical proofs need independent expert review, including localized moment estimates and the comparison to prior uniform ATM expansion results. The [budgeted five-parameter projection](BOX_CONFIDENCE.md) covers a specified rectangular domain under the stated arithmetic and statistical assumptions. Sharper global enclosures and independent validation of the interval backend remain open. Real-market noise, covariance, liquidity, and model misspecification complicate the Gaussian experiment. Representative data and publication permissions must be obtained before broader empirical claims. The manuscript remains an AI-assisted research working draft. Author review, reproduction and appropriate disclosure are required before submission.
+The theoretical proofs need independent expert review, including localized moment estimates and the comparison to prior uniform ATM expansion results. The [budgeted five-parameter projection](BOX_CONFIDENCE.md) covers a specified rectangular domain under the stated arithmetic and statistical assumptions. Sharper global enclosures and independent validation of the interval backend remain open. Real-market noise, covariance, liquidity, and model misspecification complicate the Gaussian experiment. Representative data and publication permissions must be obtained before broader empirical claims. The manuscript remains a working draft. Author review, reproduction and appropriate disclosure are required before submission.
 
 # Selected references
 
