@@ -4,6 +4,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.10", "3.12", "3.13"]
     steps:
@@ -12,7 +13,10 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev,plots]"
-      - run: python -m pyflakes hestonlab research tests
+      - run: python -m pyflakes hestonlab research tests tools
       - run: pytest -q
       - name: Check a published result still reproduces
-        run: python -m research.short_maturity && git diff --exit-code results/short_maturity.json
+        run: |
+          cp results/short_maturity.json /tmp/expected.json
+          python -m research.short_maturity > /dev/null
+          python tools/compare_json.py /tmp/expected.json results/short_maturity.json
